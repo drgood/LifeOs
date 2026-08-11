@@ -2,7 +2,7 @@
 
 #MISE description="Connect to Jupiter database"
 #USAGE flag "--universe <universe>" default="dev" help="Jupiter universe" {
-#USAGE   choices "dev" "thrive-sh-test" "thrive"
+#USAGE   choices "dev" "lifeos-sh-test" "lifeos"
 #USAGE }
 #USAGE flag "--environment <environment>" default="local" help="Jupiter environment" {
 #USAGE   choices "local" "staging" "production"
@@ -151,33 +151,33 @@ if [[ "$usage_universe" == "dev" ]]; then
             sqlite3 "$db_path"
         fi
     fi
-elif [[ "$usage_universe" == "thrive" ]]; then
+elif [[ "$usage_universe" == "lifeos" ]]; then
     if [[ "$usage_environment" == "production" ]]; then
-        log info "Connecting to Jupiter SQLite database on Render (thrive/production)"
+        log info "Connecting to Jupiter SQLite database on Render (lifeos/production)"
 
         render ssh jupiter-webapi-srv -- sqlite3 /data/jupiter.sqlite
     elif [[ "$usage_environment" == "staging" ]]; then
-        log info "Connecting to Jupiter SQLite database on Render (thrive/staging) for instance: $instance"
+        log info "Connecting to Jupiter SQLite database on Render (lifeos/staging) for instance: $instance"
 
         render ssh "jupiter-webapi-srv-${instance}" -- sqlite3 /data/jupiter.sqlite
     else
-        log error "Environment $usage_environment is not supported for thrive universe"
+        log error "Environment $usage_environment is not supported for lifeos universe"
         exit 1
     fi
-elif [[ "$usage_universe" == "thrive-sh-test" ]]; then
+elif [[ "$usage_universe" == "lifeos-sh-test" ]]; then
     if [[ "$usage_environment" != "staging" ]]; then
-        log error "Environment $usage_environment is not supported for thrive-sh-test universe"
+        log error "Environment $usage_environment is not supported for lifeos-sh-test universe"
         exit 1
     fi
 
-    gcp_vm_name="thrive-sh-test-${instance}"
+    gcp_vm_name="lifeos-sh-test-${instance}"
 
     log info "Connecting to Jupiter SQLite database for instance: $instance on GCP VM: $gcp_vm_name"
 
     log info "Opening interactive sqlite3 session on GCP VM..."
     gcloud compute ssh "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" \
         --ssh-flag="-tt" \
         --command "sudo docker exec -it jupiter-webapi-srv-1 sqlite3 /data/jupiter.sqlite"
 fi

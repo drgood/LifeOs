@@ -5,7 +5,7 @@ wish to keep some special contact. It's like a _customer relationship management
 system, but for the people inyour life.
 
 It's first role is simply as a database of the persons you know. But via other
-Thrive mechanismsit can make sure you don't forget about birthdays, or remember
+LifeOS mechanismsit can make sure you don't forget about birthdays, or remember
 to catch up regularly, or evencall for specific holidays.
 
 In the workspace, you can see the PRM:

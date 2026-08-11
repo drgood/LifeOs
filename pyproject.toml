@@ -1,7 +1,7 @@
 [project]
 name = "jupiter"
 version = "0.1.0"
-description = "Thrive is a small tool for _life planning_."
+description = "LifeOS is a small tool for _life planning_."
 authors = [{ name = "Mike Bestcat", email = "mike@get-thriving.com" }]
 requires-python = ">=3.13,<4"
 readme = "README.md"
@@ -9,7 +9,7 @@ license = "MIT"
 
 [project.urls]
 Homepage = "https://get-thriving.com/"
-Repository = "https://github.com/get-thriving/thrive"
+Repository = "https://github.com/drgood/LifeOs"
 Documentation = "https://docs.get-thriving.com/"
 
 [tool.uv.workspace]

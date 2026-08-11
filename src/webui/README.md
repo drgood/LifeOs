@@ -1,3 +1,3 @@
-# Thrive Web UI
+# LifeOS Web UI
 
-This is the Thrive Web UI.
+This is the LifeOS Web UI.

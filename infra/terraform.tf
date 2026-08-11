@@ -745,7 +745,7 @@ provider "render" {
 ## Project
 
 resource "render_project" "thrive" {
-  name = "Thrive"
+  name = "LifeOS"
   environments = {
     "Production" : {
       name : "Production",
@@ -774,7 +774,7 @@ data "sentry_organization" "main" {
 
 resource "sentry_team" "thrive" {
   organization = data.sentry_organization.main.slug
-  name         = "Thrive"
+  name         = "LifeOS"
 }
 
 ## Projects
@@ -953,11 +953,11 @@ provider "algolia" {
 locals {
   algolia_entities_index_specs = {
     production = {
-      universe    = "thrive"
+      universe    = "lifeos"
       environment = "production"
     }
     staging = {
-      universe    = "thrive"
+      universe    = "lifeos"
       environment = "staging"
     }
     local = {

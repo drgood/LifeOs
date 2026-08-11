@@ -20,10 +20,10 @@ output_file="$(pwd)/.build-cache/cloc/$VERSION/stats-over-time.csv"
 tmp_dir=$(mktemp -d)
 trap 'rm -rf "$tmp_dir"' EXIT
 
-log info "Cloning thrive repo into $tmp_dir ..."
-git clone --quiet --branch "$branch" https://github.com/get-thriving/thrive.git "$tmp_dir/thrive"
+log info "Cloning LifeOs repo into $tmp_dir ..."
+git clone --quiet --branch "$branch" https://github.com/drgood/LifeOs.git "$tmp_dir/LifeOs"
 
-cd "$tmp_dir/thrive"
+cd "$tmp_dir/LifeOs"
 
 # --- Build list of commits: first, one per month, and last on current branch ---
 

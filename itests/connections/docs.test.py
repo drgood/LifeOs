@@ -4,7 +4,7 @@ from playwright.sync_api import BrowserContext, Page, expect
 def test_connections_docs_works(page: Page, docs_url: str) -> None:
     """Test that the docs works."""
     page.goto(docs_url)
-    expect(page.locator("body")).to_contain_text("Thrive is a tool for life planning")
+    expect(page.locator("body")).to_contain_text("LifeOS is a tool for life planning")
 
 
 def test_connections_docs_button_goes_to_docs(
@@ -23,5 +23,5 @@ def test_connections_docs_button_goes_to_docs(
 
     # Assert content in the new tab
     expect(new_page.locator("body")).to_contain_text(
-        "Thrive is a tool for life planning"
+        "LifeOS is a tool for life planning"
     )

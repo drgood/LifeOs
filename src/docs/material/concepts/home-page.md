@@ -1,6 +1,6 @@
 # Home Page
 
-By default Thrive will start in the "home page". This is a part of the
+By default LifeOS will start in the "home page". This is a part of the
 applicationthat allows a quick glance at very many aspects of your workspace.
 
 Presently, the _home page_ consists of a number of _tabs_ that in turn

@@ -26,7 +26,7 @@ log info "Building CLI standalone binary for platform: $platform and architectur
 
 pyinstaller \
   --noconfirm \
-  --name Thrive-Cli \
+  --name LifeOS-Cli \
   --add-data src/cli/README.md:. \
   --add-data LICENSE:. \
   --add-data src/Config.global:. \
@@ -39,7 +39,7 @@ pyinstaller \
   src/cli/jupiter/cli/jupiter.py
 
 
-log info "CLI generated at path: .build-cache/standalone-binary/dist/Thrive-Cli.app"
+log info "CLI generated at path: .build-cache/standalone-binary/dist/LifeOS-Cli.app"
 
 if [[ "${platform}" == "darwin" ]]
 then
@@ -50,18 +50,18 @@ then
   rm -f rw.*.dmg
   rm -f "${dmg_image_name}"
   create-dmg \
-    --volname "Thrive-Cli" \
+    --volname "LifeOS-Cli" \
     --volicon "assets/jupiter.icns" \
     --window-size 600 600 \
-    --icon "Thrive-Cli.app" 40 40 \
-    --hide-extension "Thrive-Cli.app" \
+    --icon "LifeOS-Cli.app" 40 40 \
+    --hide-extension "LifeOS-Cli.app" \
     --app-drop-link 200 160 \
     --eula LICENSE \
     --skip-jenkins \
     "${dmg_image_name}" \
-    .build-cache/standalone-binary/dist/Thrive-Cli.app
+    .build-cache/standalone-binary/dist/LifeOS-Cli.app
 
-  mv Thrive-Cli.spec ".build-cache/standalone-binary/Thrive-Cli.spec"
+  mv LifeOS-Cli.spec ".build-cache/standalone-binary/LifeOS-Cli.spec"
   mv "${dmg_image_name}" ".build-cache/standalone-binary/${dmg_image_name}"
 
   log info "DMG image created for at path: .build-cache/standalone-binary/${dmg_image_name}"

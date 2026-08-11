@@ -36,9 +36,9 @@ class ResendEmailSender(EmailSender):
         payload = {
             "from": str(self._from_email),
             "to": [str(email_address)],
-            "subject": "Verify your Thrive email address",
+            "subject": "Verify your LifeOS email address",
             "html": (
-                "<p>Your Thrive email verification code is:</p>"
+                "<p>Your LifeOS email verification code is:</p>"
                 f"<p><strong>{code}</strong></p>"
                 "<p>This code expires in 15 minutes.</p>"
             ),

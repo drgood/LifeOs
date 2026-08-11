@@ -94,5 +94,5 @@ cp src/desktop/forge.config.mac-web.cjs src/desktop/forge.config.cjs
 cp src/Config.global src/desktop/Config.global
 (cd src/desktop && ENV=production DISTRIBUTION=mac-web npx electron-forge make --platform darwin --arch universal)
 
-log info "Desktop app for macOS AppStore built in .build-cache/desktop/mac-store/v${VERSION}/make/Thrive-${VERSION}-universal.pkg"
-log info "Desktop app for macOS Web built in .build-cache/desktop/mac-web/v${VERSION}/make/Thrive-${VERSION}-universal.dmg"
+log info "Desktop app for macOS AppStore built in .build-cache/desktop/mac-store/v${VERSION}/make/LifeOS-${VERSION}-universal.pkg"
+log info "Desktop app for macOS Web built in .build-cache/desktop/mac-web/v${VERSION}/make/LifeOS-${VERSION}-universal.dmg"

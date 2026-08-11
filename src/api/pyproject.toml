@@ -1,7 +1,7 @@
 [project]
 name = "jupiter-api"
 version = "0.1.0"
-description = "An API used by external entities to access Thrive programmatically.."
+description = "A API used by external entities to access LifeOS programmatically.."
 authors = [{ name = "Mike Bestcat", email = "mike@get-thriving.com" }]
 requires-python = ">=3.13,<4"
 readme = "README.md"
@@ -27,7 +27,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://get-thriving.com"
-Repository = "https://github.com/get-thriving/thrive"
+Repository = "https://github.com/drgood/LifeOs"
 Documentation = "https://docs.get-thriving.com"
 
 [dependency-groups]

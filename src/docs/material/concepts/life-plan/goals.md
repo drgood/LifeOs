@@ -43,7 +43,7 @@ decompose most aspirations without creating an unwieldy tree.
 Every goal is linked to a [aspect](aspects.md). The aspect acts as the
 container for all the work — tasks, habits, chores, and big plans — that
 contribute to achieving the goal. This is the bridge between the Life Plan's
-long-horizon thinking and the daily work managed by the rest of Thrive.
+long-horizon thinking and the daily work managed by the rest of LifeOS.
 
 ## Accessing Goals
 

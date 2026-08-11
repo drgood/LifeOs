@@ -2,7 +2,7 @@
 
 Events are the core entities used to represent things in time.
 
-In Thrive, events are managed in the [Calendar](../calendar.md) and are useful
+In LifeOS, events are managed in the [Calendar](../calendar.md) and are useful
 both for planning (future) and recording (past).
 
 ## What An Event Contains

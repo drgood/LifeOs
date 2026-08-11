@@ -10,7 +10,7 @@ import { fileURLToPath } from "url";
 
 loadEnvironment();
 
-const APP_CONFIG_PATH = "thrive.config";
+const APP_CONFIG_PATH = "lifeos.config";
 const VERSION_HEADER = "X-Jupiter-Version";
 
 const FRONTDOOR_PATTERN = process.env.FRONTDOOR_PATTERN;

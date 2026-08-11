@@ -1,12 +1,12 @@
 # Workspace
 
 All the work for life planning takes place in a _workspace_. When you create a
-newaccount in the web app or call `thrive init` in the CLI app you are creatinga
+newaccount in the web app or call `lifeos init` in the CLI app you are creatinga
 new workspace.
 
 Right now, a single account can have just one workspace. The workspace itself
 belongs to that account, but individual entities can be
-[shared](collaboration.md) with other Thrive users.
+[shared](collaboration.md) with other LifeOS users.
 
 All further concepts we discuss are _relative_ to the workspace.
 

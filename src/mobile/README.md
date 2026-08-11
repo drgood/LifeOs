@@ -1,3 +1,3 @@
-# Thrive Mobile App
+# LifeOS Mobile App
 
-This is the Thrive mobile app.
+This is the LifeOS mobile app.

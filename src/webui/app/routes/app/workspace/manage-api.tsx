@@ -69,7 +69,7 @@ export default function ManageApi() {
         <ToolPanel>
           <SectionCard title="REST API">
             <Typography variant="body1">
-              Use the REST API to integrate Thrive with your own applications
+              Use the REST API to integrate LifeOS with your own applications
               and scripts. Create an API key below, and follow the instructions
               in the docs{" "}
               <DocsHelp size="small" subject={DocsHelpSubject.API} />.

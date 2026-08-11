@@ -13,7 +13,7 @@ module.exports = {
     osxSign: process.env.QUICK
       ? undefined
       : {
-          provisioningProfile: "../../secrets/Thrive_MacOS.provisionprofile",
+          provisioningProfile: "../../secrets/LifeOS_MacOS.provisionprofile",
           identity:
             "3rd Party Mac Developer Application: Mike Bestcat (BTZYJ9V34R)",
           type: "distribution",

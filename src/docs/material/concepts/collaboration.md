@@ -1,13 +1,13 @@
 # Collaboration
 
-Collaboration lets you share selected workspace entities with **other Thrive
+Collaboration lets you share selected workspace entities with **other LifeOS
 users**. Recipients sign in with their own accounts, see the shared item in
 their workspace views, and can work with it according to the access level you
 grant.
 
 This is different from [Publish](publish.md), which creates a public read-only
-web link for people who do not have a Thrive account. Use collaboration when
-you want authenticated access between Thrive users; use publish when you want
+web link for people who do not have a LifeOS account. Use collaboration when
+you want authenticated access between LifeOS users; use publish when you want
 an unlisted guest link.
 
 ## What You Can Share
@@ -51,11 +51,11 @@ or writer—not owner.
 
 As the **owner**, open the entity and use the **Access** section:
 
-1. Search for the Thrive user you want to invite.
+1. Search for the LifeOS user you want to invite.
 2. Choose an access level.
 3. Send the invite.
 
-Thrive creates a grant immediately and records an **invite** for the
+LifeOS creates a grant immediately and records an **invite** for the
 recipient. They see it under **Core → Collaboration → Invites** (and on the
 optional Collaboration home widget). They can **acknowledge** the invite to
 clear it from the pending list, or the owner can **cancel** it.
@@ -65,7 +65,7 @@ grant. It simply marks that the recipient has seen the invitation.
 
 ### Access Requests
 
-If someone opens a link to an entity they cannot access, Thrive shows an
+If someone opens a link to an entity they cannot access, LifeOS shows an
 **Access Denied** screen. For shareable entities they can **ask for read
 access** or **ask for write access**.
 
@@ -126,7 +126,7 @@ workspaces. It grants access to specific entities across accounts.
 
 | | Collaboration | Publish |
 | --- | --- | --- |
-| Audience | Other Thrive accounts | Anyone with the link (no account) |
+| Audience | Other LifeOS accounts | Anyone with the link (no account) |
 | Access | Reader / commenter / writer | Read-only guest page |
 | Control | Invites, requests, grants, forget | Draft / active public URL |
 | Where | Access panel + Core → Collaboration | Globe / Publish panel + Core → Publish |

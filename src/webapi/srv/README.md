@@ -1,5 +1,5 @@
 # Web API
 
-A Web RPI-ish API for Thrive.
+A Web RPI-ish API for LifeOS.
 
 Based on Flask.

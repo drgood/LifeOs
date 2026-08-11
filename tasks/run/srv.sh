@@ -2,11 +2,11 @@
 
 #MISE description="Run Jupiter server with optional instance and mode (writes WEBAPI_* keys to .build-cache/run/<instance>/webapi.env)"
 #USAGE flag "--universe <universe>" default="dev" help="Jupiter universe" {
-#USAGE   choices "dev" "thrive-sh-test"
+#USAGE   choices "dev" "lifeos-sh-test"
 #USAGE }
 #USAGE flag "--instance <instance>" help="Jupiter instance (defaults to standard instance)"
 #USAGE complete "instance" run="./tasks/run/instance/_list-fast.sh"
-#USAGE flag "--source <source>" default="local" help="Jupiter source (reuse: thrive-sh-test only, keeps images on the VM)" {
+#USAGE flag "--source <source>" default="local" help="Jupiter source (reuse: lifeos-sh-test only, keeps images on the VM)" {
 #USAGE   choices "local" "registry" "reuse"
 #USAGE }
 #USAGE flag "--version <version>" default="latest" help="Jupiter version"

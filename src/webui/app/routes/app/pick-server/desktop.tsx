@@ -127,13 +127,13 @@ export default function PickServer() {
               Examples:
               <ul>
                 <li>
-                  <code>thrive-test.com</code> (assumes https)
+                  <code>lifeos-test.com</code> (assumes https)
                 </li>
                 <li>
-                  <code>http://thrive-test.com</code>
+                  <code>http://lifeos-test.com</code>
                 </li>
                 <li>
-                  <code>https://my-thrive-instance.io</code>
+                  <code>https://my-lifeos-instance.io</code>
                 </li>
                 <li>
                   <code>http://32.18.23.128:10000</code>

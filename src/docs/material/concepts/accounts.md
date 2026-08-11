@@ -1,6 +1,6 @@
 # Accounts
 
-The account is the way you indentify yourelf relative to Thrive. The _unique
+The account is the way you indentify yourelf relative to LifeOS. The _unique
 identifier_is your email address.
 
 Your account is uniquely linked to your [workspace](./workspaces.md). Others do
@@ -13,10 +13,10 @@ here](../how-tos/install.md).
 ## Properties
 
 An account has an email. This is your unique identifier you are known by in
-Thrive.
+LifeOS.
 
 An account has a name. This is simply the name that you want to be known by in
-Thrive,but it doesn't carry any other constraints other than being non-empty.
+LifeOS,but it doesn't carry any other constraints other than being non-empty.
 
 An account also has a timezone. This is the preferred timezone in which you wish
 to seedates.

@@ -1,6 +1,6 @@
 # Doing a Release
 
-This guide describes how maintainers cut a new Thrive release. Releases use
+This guide describes how maintainers cut a new LifeOS release. Releases use
 [semantic versioning](https://semver.org/) (`X.Y.Z`). Git tags and GitHub
 releases use a `v` prefix (for example `v1.3.4`).
 

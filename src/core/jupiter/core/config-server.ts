@@ -10,7 +10,7 @@ import {
 import { config } from "dotenv";
 
 import { newOrGenerateInstance } from "#/core/instance";
-import { getHosting, isThriveUniverse } from "#/core/universe";
+import { getHosting, isLifeosUniverse } from "#/core/universe";
 
 export interface GlobalPropertiesServer {
   publicName: string;
@@ -77,7 +77,7 @@ export function resolveWebUiUrl(
   const webUiUrl = process.env.WEBUI_URL as string;
 
   if (
-    isThriveUniverse(globalProperties.universe) &&
+    isLifeosUniverse(globalProperties.universe) &&
     globalProperties.env === Env.PRODUCTION
   ) {
     return globalProperties.hostedGlobalWebUiUrl;
@@ -122,7 +122,7 @@ export function resolvePublishedUrl(
   const publishedUrl = process.env.PUBLISHED_URL as string;
 
   if (
-    isThriveUniverse(globalProperties.universe) &&
+    isLifeosUniverse(globalProperties.universe) &&
     globalProperties.env === Env.PRODUCTION
   ) {
     return globalProperties.hostedGlobalPublishedUrl;

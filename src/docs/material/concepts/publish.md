@@ -1,15 +1,15 @@
 # Publish
 
 Publish lets you share a **read-only** view of selected workspace entities with
-people who do not have a Thrive account. You stay in control: sharing is
+people who do not have a LifeOS account. You stay in control: sharing is
 opt-in, you can prepare a link before it goes live, and you can turn it off
 again without deleting the underlying entity.
 
 This is different from [Collaboration](collaboration.md), which shares
-entities with other signed-in Thrive users at reader, commenter, or writer
+entities with other signed-in LifeOS users at reader, commenter, or writer
 levels. It is also different from [schedule
 exports](calendar.md#schedule-exports), which expose calendar streams as an
-iCal feed for other calendar apps. Publish is about sharing Thrive entities
+iCal feed for other calendar apps. Publish is about sharing LifeOS entities
 themselves—habits, docs, persons, and so on—as a web page anyone with the
 link can open.
 
@@ -61,7 +61,7 @@ How you open the publish controls depends on what you are sharing:
 
 ## The Public Link
 
-When a publish record exists, Thrive shows a **public URL**. That URL always
+When a publish record exists, LifeOS shows a **public URL**. That URL always
 starts with your site’s public published path and a unique id. You can **copy**
 it or **view** it in a new tab (when the publish is active).
 

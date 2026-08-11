@@ -14,7 +14,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://get-thriving.com"
-Repository = "https://github.com/get-thriving/thrive"
+Repository = "https://github.com/drgood/LifeOs"
 Documentation = "https://docs.get-thriving.com"
 
 [tool.hatch.build.targets.sdist]

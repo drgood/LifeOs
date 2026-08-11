@@ -1,3 +1,3 @@
 # CLI Client
 
-The CLI client for Thrive.
+The CLI client for LifeOS.

@@ -4,11 +4,11 @@ source src/Config.global
 source infra/Config.infra
 source secrets/Config.secrets
 
-export THRIVE_SH_TEST_UNIVERSE=thrive-sh-test
-export THRIVE_SH_TEST_DNS_ZONE=thrive-sh-test
-export THRIVE_SH_TEST_DOMAIN=.thrive-test.xyz
-export THRIVE_GCP_PROJECT=get-thriving-main
-export THRIVE_GCP_ZONE=europe-west1-c
+export LIFEOS_SH_TEST_UNIVERSE=lifeos-sh-test
+export LIFEOS_SH_TEST_DNS_ZONE=lifeos-sh-test
+export LIFEOS_SH_TEST_DOMAIN=.lifeos-test.xyz
+export LIFEOS_GCP_PROJECT=get-thriving-main
+export LIFEOS_GCP_ZONE=europe-west1-c
 export RUN_ROOT=.build-cache/run
 export STANDARD_INSTANCE=dev
 export STANDARD_UNIVERSE=dev
@@ -92,7 +92,7 @@ WEBAPI_CRON_FOLDERS=(
     stats-do-all
 )
 
-# PM2, local Compose, and thrive-sh-test: in-process scheduler. Render sets start-run-stop in render.yaml.
+# PM2, local Compose, and lifeos-sh-test: in-process scheduler. Render sets start-run-stop in render.yaml.
 WEBAPI_CRON_EXECUTION_MODE_LOCAL=run-forever
 
 jupiter_webapi_cron_image_name() {
@@ -570,8 +570,8 @@ run_jupiter_webapp() {
         else
             _run_dev_jupiter_webapp_with_docker "$INSTANCE" "$WEBAPI_PORT" "$WEBAPI_POSTGRES_PORT" "$API_PORT" "$WEBUI_PORT" "$PUBLISHED_PORT" "$DOCS_PORT" "$MCP_PORT" "$should_wait" "$should_monit" "$in_ci" "$source" "$version" "$clear_first" "$webapi_storage_engine" "$webapi_telemetry" "$webapi_search" "$webapi_crm" "$webapi_auth_provider" "$webapi_email_sender" "$email_verification_strategy" "$run_all_crons" "$webapi_postgres_url"
         fi
-    elif [[ "$UNIVERSE" == "thrive-sh-test" ]]; then
-        _run_thrive_sh_test_webapp "$INSTANCE" "$WEBAPI_PORT" "$WEBAPI_POSTGRES_PORT" "$API_PORT" "$WEBUI_PORT" "$PUBLISHED_PORT" "$DOCS_PORT" "$MCP_PORT" "$should_wait" "$should_monit" "$in_ci" "$source" "$version" "$clear_first" "$webapi_storage_engine" "$webapi_telemetry" "$webapi_search" "$webapi_crm" "$webapi_auth_provider" "$webapi_email_sender" "$email_verification_strategy"
+    elif [[ "$UNIVERSE" == "lifeos-sh-test" ]]; then
+        _run_lifeos_sh_test_webapp "$INSTANCE" "$WEBAPI_PORT" "$WEBAPI_POSTGRES_PORT" "$API_PORT" "$WEBUI_PORT" "$PUBLISHED_PORT" "$DOCS_PORT" "$MCP_PORT" "$should_wait" "$should_monit" "$in_ci" "$source" "$version" "$clear_first" "$webapi_storage_engine" "$webapi_telemetry" "$webapi_search" "$webapi_crm" "$webapi_auth_provider" "$webapi_email_sender" "$email_verification_strategy"
     else
         log error "Unknown universe: $UNIVERSE"
         exit 1
@@ -979,7 +979,7 @@ _run_dev_jupiter_webapp_with_docker() {
     fi
 }
 
-# local / registry / reuse (reuse: thrive-sh-test only — keep images already on the VM).
+# local / registry / reuse (reuse: lifeos-sh-test only — keep images already on the VM).
 jupiter_validate_docker_source_for_universe() {
     local universe=$1
     local source=$2
@@ -989,8 +989,8 @@ jupiter_validate_docker_source_for_universe() {
             return 0
             ;;
         reuse)
-            if [[ "$universe" != "$THRIVE_SH_TEST_UNIVERSE" ]]; then
-                log error "Docker source 'reuse' is only supported for universe ${THRIVE_SH_TEST_UNIVERSE} (got universe=${universe})"
+            if [[ "$universe" != "$LIFEOS_SH_TEST_UNIVERSE" ]]; then
+                log error "Docker source 'reuse' is only supported for universe ${LIFEOS_SH_TEST_UNIVERSE} (got universe=${universe})"
                 exit 1
             fi
             ;;
@@ -1001,25 +1001,25 @@ jupiter_validate_docker_source_for_universe() {
     esac
 }
 
-_thrive_sh_test_scp_self_hosted_files() {
+_lifeos_sh_test_scp_self_hosted_files() {
     local gcp_vm_name=$1
 
     gcloud compute scp infra/self-hosted/compose.yaml "$gcp_vm_name":~/compose.yaml \
-        --project "$THRIVE_GCP_PROJECT" \
-        --zone "$THRIVE_GCP_ZONE"
+        --project "$LIFEOS_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE"
     gcloud compute scp infra/self-hosted/nginx.conf "$gcp_vm_name":~/nginx.conf \
-        --project "$THRIVE_GCP_PROJECT" \
-        --zone "$THRIVE_GCP_ZONE"
+        --project "$LIFEOS_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE"
     gcloud compute scp infra/self-hosted/webui.conf "$gcp_vm_name":~/webui.conf \
-        --project "$THRIVE_GCP_PROJECT" \
-        --zone "$THRIVE_GCP_ZONE"
+        --project "$LIFEOS_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE"
     gcloud compute scp infra/self-hosted/webui.nodomain.conf "$gcp_vm_name":~/webui.nodomain.conf \
-        --project "$THRIVE_GCP_PROJECT" \
-        --zone "$THRIVE_GCP_ZONE"
+        --project "$LIFEOS_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE"
 }
 
-# Bash fragment (for thrive-sh-test VM ssh): append default jupiter/* DOCKER_IMAGE_* lines to .env.
-_thrive_sh_test_default_docker_image_env_append_ssh() {
+# Bash fragment (for lifeos-sh-test VM ssh): append default jupiter/* DOCKER_IMAGE_* lines to .env.
+_lifeos_sh_test_default_docker_image_env_append_ssh() {
     local version=$1
     local platform=${2:-arm64}
     local folder cron_env_var cron_image
@@ -1039,46 +1039,46 @@ EOF
     done
 }
 
-# thrive-sh-test VM: sudo does not load ~/.env — pass --env-file explicitly.
+# lifeos-sh-test VM: sudo does not load ~/.env — pass --env-file explicitly.
 # Use ~ (not $HOME): gcloud --command double-quotes expand local $HOME and break remote paths.
 # shellcheck disable=SC2016
-_THRIVE_SH_TEST_REMOTE_COMPOSE_ESC='sudo docker compose --project-directory . --env-file .env'
+_LIFEOS_SH_TEST_REMOTE_COMPOSE_ESC='sudo docker compose --project-directory . --env-file .env'
 # shellcheck disable=SC2016
-_THRIVE_SH_TEST_REMOTE_COMPOSE_DOWN_ESC='cd ~ && if [[ -f .env ]]; then sudo docker compose --project-directory . --env-file .env down || true; fi'
+_LIFEOS_SH_TEST_REMOTE_COMPOSE_DOWN_ESC='cd ~ && if [[ -f .env ]]; then sudo docker compose --project-directory . --env-file .env down || true; fi'
 
-# Append Postgres-in-compose env to a thrive-sh-test VM ~/.env (profile storage-engine-postgres).
-_thrive_sh_test_append_compose_postgres_env() {
+# Append Postgres-in-compose env to a lifeos-sh-test VM ~/.env (profile storage-engine-postgres).
+_lifeos_sh_test_append_compose_postgres_env() {
     local gcp_vm_name=$1
     local pg_url inner
     pg_url=$(jupiter_postgres_async_sqlalchemy_url "$COMPOSE_POSTGRES_SERVICE_HOST" "5432" "$DEV_POSTGRES_USER" "$DEV_POSTGRES_PASSWORD" "$DEV_POSTGRES_DB")
     inner="echo COMPOSE_PROFILES=storage-engine-postgres >> ~/.env && echo POSTGRES_DB_URL=$(printf '%q' "$pg_url") >> ~/.env && echo ALEMBIC_INI_PATH=../../core/migrations/alembic.postgres.ini >> ~/.env && echo ALEMBIC_MIGRATIONS_PATH=../../core/migrations/postgres >> ~/.env"
     gcloud compute ssh "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" \
         --command "bash -lc $(printf '%q' "$inner")"
 }
 
-_thrive_sh_test_remote_compose_down() {
+_lifeos_sh_test_remote_compose_down() {
     local gcp_vm_name=$1
     if [[ -z "$gcp_vm_name" ]]; then
         return 0
     fi
     log info "Stopping remote docker compose on $gcp_vm_name"
     # gcloud compute ssh "$gcp_vm_name" \
-    #     --zone "$THRIVE_GCP_ZONE" \
-    #     --project "$THRIVE_GCP_PROJECT" \
-    #     --command "${_THRIVE_SH_TEST_REMOTE_COMPOSE_DOWN_ESC} && rm -f .env" \
+    #     --zone "$LIFEOS_GCP_ZONE" \
+    #     --project "$LIFEOS_GCP_PROJECT" \
+    #     --command "${_LIFEOS_SH_TEST_REMOTE_COMPOSE_DOWN_ESC} && rm -f .env" \
     #     || true
 }
 
-_thrive_sh_test_log_remote_env() {
+_lifeos_sh_test_log_remote_env() {
     local gcp_vm_name=$1
     local env_contents
 
     # shellcheck disable=SC2016
     env_contents=$(gcloud compute ssh "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" \
         --command 'if [[ -f ~/.env ]]; then cat ~/.env; else echo "(no .env file)"; fi' \
         --quiet 2>/dev/null) || env_contents="(failed to read remote .env)"
 
@@ -1086,20 +1086,20 @@ _thrive_sh_test_log_remote_env() {
     printf '%s\n' "$env_contents"
 }
 
-_thrive_sh_test_prepare_exit_cleanup() {
+_lifeos_sh_test_prepare_exit_cleanup() {
     local folder
     rm -f webapi.tar api.tar webui.tar published.tar docs.tar mcp.tar 2>/dev/null || true
     for folder in "${WEBAPI_CRON_FOLDERS[@]}"; do
         rm -f "$(jupiter_webapi_cron_tar_name "$folder")" 2>/dev/null || true
     done
-    if [[ -n "${_THRIVE_SH_TEST_CLEANUP_VM_NAME:-}" ]]; then
-        _thrive_sh_test_remote_compose_down "$_THRIVE_SH_TEST_CLEANUP_VM_NAME"
-        unset _THRIVE_SH_TEST_CLEANUP_VM_NAME
+    if [[ -n "${_LIFEOS_SH_TEST_CLEANUP_VM_NAME:-}" ]]; then
+        _lifeos_sh_test_remote_compose_down "$_LIFEOS_SH_TEST_CLEANUP_VM_NAME"
+        unset _LIFEOS_SH_TEST_CLEANUP_VM_NAME
     fi
 }
 
-_run_thrive_sh_test_webapp() {
-    unset _THRIVE_SH_TEST_CLEANUP_VM_NAME 2>/dev/null || true
+_run_lifeos_sh_test_webapp() {
+    unset _LIFEOS_SH_TEST_CLEANUP_VM_NAME 2>/dev/null || true
 
     local instance=$1
     local WEBAPI_PORT=$2
@@ -1135,25 +1135,25 @@ _run_thrive_sh_test_webapp() {
     export EMAIL_VERIFICATION_STRATEGY="$email_verification_strategy"
     export WEBAPI_EMAIL_SENDER="$webapi_email_sender"
 
-    local gcp_vm_name="thrive-sh-test-${instance}"
+    local gcp_vm_name="lifeos-sh-test-${instance}"
 
     if [[ "$clear_first" == "true" ]]; then
         log info "Deleting GCP VM: $gcp_vm_name"
         gcloud compute instances delete "$gcp_vm_name" \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
             --quiet
     fi
 
     log info "Creating GCP VM: $gcp_vm_name"
     if ! gcloud compute instances describe "$gcp_vm_name"    \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" >/dev/null 2>&1
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" >/dev/null 2>&1
     then
         log info "GCP VM does not exist, creating it"
         gcloud compute instances create "$gcp_vm_name" \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
             --machine-type "c4a-standard-2" \
             --image-family ubuntu-2204-lts-arm64 \
             --image-project ubuntu-os-cloud \
@@ -1165,8 +1165,8 @@ _run_thrive_sh_test_webapp() {
 
         log info "Waiting for GCP VM to be ready..."
         until gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --command "true" \
             --quiet >/dev/null 2>&1
         do
@@ -1176,51 +1176,51 @@ _run_thrive_sh_test_webapp() {
 
         log info "Preparing $gcp_vm_name"
         gcloud compute scp ./tasks/_resources/_test-machine-startup.sh "$gcp_vm_name":~/startup-script.sh \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --command "chmod +x ~/startup-script.sh && sudo ~/startup-script.sh"
     fi
 
     log info "Checking if GCP VM is running"
     if [[ "$(gcloud compute instances describe "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --format='get(status)')" != "RUNNING" ]];
     then
       log info "GCP VM is not running, starting it"
       gcloud compute instances start "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT"
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT"
     fi
 
     gcp_ip=$(gcloud compute instances describe "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" \
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" \
         --format='get(networkInterfaces[0].accessConfigs[0].natIP)')
 
     log info "VM external IP: $gcp_ip"
 
-    local gcp_dns_name="${instance}${THRIVE_SH_TEST_DOMAIN}"
+    local gcp_dns_name="${instance}${LIFEOS_SH_TEST_DOMAIN}"
     local webapi_server_url="http://${gcp_dns_name}:${WEBAPI_TESTING_PORT}"
 
     existing_ips=$(gcloud dns record-sets list \
-        --zone="$THRIVE_SH_TEST_DNS_ZONE" \
-        --project="$THRIVE_GCP_PROJECT" \
+        --zone="$LIFEOS_SH_TEST_DNS_ZONE" \
+        --project="$LIFEOS_GCP_PROJECT" \
         --name="$gcp_dns_name" \
         --format="value(rrdatas)" \
         --type=A || true)
 
-    gcloud dns record-sets transaction abort --zone="$THRIVE_SH_TEST_DNS_ZONE" --project="$THRIVE_GCP_PROJECT" || true
-    gcloud dns record-sets transaction start --zone="$THRIVE_SH_TEST_DNS_ZONE" --project="$THRIVE_GCP_PROJECT"
+    gcloud dns record-sets transaction abort --zone="$LIFEOS_SH_TEST_DNS_ZONE" --project="$LIFEOS_GCP_PROJECT" || true
+    gcloud dns record-sets transaction start --zone="$LIFEOS_SH_TEST_DNS_ZONE" --project="$LIFEOS_GCP_PROJECT"
 
     if [[ -n "$existing_ips" ]]; then
         log info "Removing existing DNS record for $gcp_dns_name"
         gcloud dns record-sets transaction remove \
-            --zone="$THRIVE_SH_TEST_DNS_ZONE" \
-            --project="$THRIVE_GCP_PROJECT" \
+            --zone="$LIFEOS_SH_TEST_DNS_ZONE" \
+            --project="$LIFEOS_GCP_PROJECT" \
             --name="$gcp_dns_name" \
             --type=A \
             --ttl="60" \
@@ -1228,14 +1228,14 @@ _run_thrive_sh_test_webapp() {
     fi
 
     gcloud dns record-sets transaction add \
-        --zone="$THRIVE_SH_TEST_DNS_ZONE" \
-        --project="$THRIVE_GCP_PROJECT" \
+        --zone="$LIFEOS_SH_TEST_DNS_ZONE" \
+        --project="$LIFEOS_GCP_PROJECT" \
         --name="$gcp_dns_name" \
         --type=A \
         --ttl="60" \
         "$gcp_ip"
 
-    gcloud dns record-sets transaction execute --zone="$THRIVE_SH_TEST_DNS_ZONE" --project="$THRIVE_GCP_PROJECT"
+    gcloud dns record-sets transaction execute --zone="$LIFEOS_SH_TEST_DNS_ZONE" --project="$LIFEOS_GCP_PROJECT"
 
     log info "Waiting for DNS record to be propagated"
     until dig +short "$gcp_dns_name" | grep -q "$gcp_ip"; do
@@ -1248,18 +1248,18 @@ _run_thrive_sh_test_webapp() {
     if [[ "$source" == "registry" ]]; then
         local gh_prefix
         if [[ "$version" == "latest" ]]; then
-            gh_prefix="https://github.com/get-thriving/thrive/releases/latest/download"
+            gh_prefix="https://github.com/drgood/LifeOs/releases/latest/download"
         else
-            gh_prefix="https://github.com/get-thriving/thrive/releases/download/v${version}"
+            gh_prefix="https://github.com/drgood/LifeOs/releases/download/v${version}"
         fi
 
-        log info "Preparing Thrive on $gcp_vm_name from registry"
+        log info "Preparing LifeOS on $gcp_vm_name from registry"
         gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --ssh-flag="-tt" \
             --command "bash -c '
-                (${_THRIVE_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
+                (${_LIFEOS_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
                 rm -f .env &&
                 rm -rf compose.yaml &&
                 rm -rf nginx.conf &&
@@ -1270,9 +1270,9 @@ _run_thrive_sh_test_webapp() {
                 wget $gh_prefix/webui.conf &&
                 wget $gh_prefix/webui.nodomain.conf &&
                 touch .env &&
-                echo \"PUBLIC_NAME=Horia Thrive\" >> .env &&
+                echo \"PUBLIC_NAME=Horia LifeOS\" >> .env &&
                 echo \"VERSION=$version\" >> .env &&
-                echo \"UNIVERSE=$THRIVE_SH_TEST_UNIVERSE\" >> .env &&
+                echo \"UNIVERSE=$LIFEOS_SH_TEST_UNIVERSE\" >> .env &&
                 echo \"ENV=staging\" >> .env &&
                 echo \"INSTANCE=$instance\" >> .env &&
                 echo \"DOMAIN=$gcp_dns_name\" >> .env &&
@@ -1289,25 +1289,25 @@ _run_thrive_sh_test_webapp() {
                 echo \"WEBAPI_EMAIL_SENDER=${webapi_email_sender}\" >> .env &&
                 echo \"POSTGRES_VERSION=${POSTGRES_VERSION}\" >> .env &&
                 echo \"WEBAPI_CRON_EXECUTION_MODE=${WEBAPI_CRON_EXECUTION_MODE_LOCAL}\" >> .env &&
-                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@thrive-test.xyz --non-interactive)
+                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@lifeos-test.xyz --non-interactive)
             '"
     elif [[ "$source" == "reuse" ]]; then
-        log info "Preparing Thrive on $gcp_vm_name (reusing Docker images already on the VM)"
+        log info "Preparing LifeOS on $gcp_vm_name (reusing Docker images already on the VM)"
 
-        _thrive_sh_test_scp_self_hosted_files "$gcp_vm_name"
+        _lifeos_sh_test_scp_self_hosted_files "$gcp_vm_name"
 
         gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --ssh-flag="-tt" \
             --command "bash -c '
                 saved_docker_images=\$(grep -h \"^DOCKER_IMAGE_\" .env 2>/dev/null || true) &&
-                (${_THRIVE_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
+                (${_LIFEOS_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
                 rm -f .env &&
                 touch .env &&
-                echo \"PUBLIC_NAME=Horia Thrive\" >> .env &&
+                echo \"PUBLIC_NAME=Horia LifeOS\" >> .env &&
                 echo \"VERSION=$version\" >> .env &&
-                echo \"UNIVERSE=$THRIVE_SH_TEST_UNIVERSE\" >> .env &&
+                echo \"UNIVERSE=$LIFEOS_SH_TEST_UNIVERSE\" >> .env &&
                 echo \"ENV=staging\" >> .env &&
                 echo \"INSTANCE=$instance\" >> .env &&
                 echo \"DOMAIN=$gcp_dns_name\" >> .env &&
@@ -1325,13 +1325,13 @@ _run_thrive_sh_test_webapp() {
                 if [[ -n \"\$saved_docker_images\" ]]; then
                     printf \"%s\\n\" \"\$saved_docker_images\" >> .env
                 else
-$(_thrive_sh_test_default_docker_image_env_append_ssh "$version" arm64 | sed 's/^/                    /')
+$(_lifeos_sh_test_default_docker_image_env_append_ssh "$version" arm64 | sed 's/^/                    /')
                     true
                 fi &&
-                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@thrive-test.xyz --non-interactive)
+                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@lifeos-test.xyz --non-interactive)
             '"
     elif [[ "$source" == "local" ]]; then
-        log info "Preparing Thrive on $gcp_vm_name from local"
+        log info "Preparing LifeOS on $gcp_vm_name from local"
 
         local folder cron_tar cron_image
         docker save -o webapi.tar "jupiter/webapi-srv:${version}-arm64"
@@ -1347,38 +1347,38 @@ $(_thrive_sh_test_default_docker_image_env_append_ssh "$version" arm64 | sed 's/
         done
 
         gcloud compute scp webapi.tar "$gcp_vm_name":~/webapi.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute scp api.tar "$gcp_vm_name":~/api.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute scp webui.tar "$gcp_vm_name":~/webui.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute scp published.tar "$gcp_vm_name":~/published.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute scp docs.tar "$gcp_vm_name":~/docs.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         gcloud compute scp mcp.tar "$gcp_vm_name":~/mcp.tar \
-            --project "$THRIVE_GCP_PROJECT" \
-            --zone "$THRIVE_GCP_ZONE"
+            --project "$LIFEOS_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE"
         for folder in "${WEBAPI_CRON_FOLDERS[@]}"; do
             cron_tar=$(jupiter_webapi_cron_tar_name "$folder")
             gcloud compute scp "$cron_tar" "$gcp_vm_name:~/$cron_tar" \
-                --project "$THRIVE_GCP_PROJECT" \
-                --zone "$THRIVE_GCP_ZONE"
+                --project "$LIFEOS_GCP_PROJECT" \
+                --zone "$LIFEOS_GCP_ZONE"
         done
 
-        _thrive_sh_test_scp_self_hosted_files "$gcp_vm_name"
+        _lifeos_sh_test_scp_self_hosted_files "$gcp_vm_name"
 
         gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
             --ssh-flag="-tt" \
             --command "bash -c '
-                (${_THRIVE_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
+                (${_LIFEOS_SH_TEST_REMOTE_COMPOSE_DOWN_ESC}) &&
                 rm -f .env &&
                 sudo docker load -i webapi.tar &&
                 sudo docker load -i api.tar &&
@@ -1390,9 +1390,9 @@ $(_thrive_sh_test_default_docker_image_env_append_ssh "$version" arm64 | sed 's/
                     echo "sudo docker load -i $(jupiter_webapi_cron_tar_name "$folder") &&"
                 done)
                 touch .env &&
-                echo \"PUBLIC_NAME=Horia Thrive\" >> .env &&
+                echo \"PUBLIC_NAME=Horia LifeOS\" >> .env &&
                 echo \"VERSION=$version\" >> .env &&
-                echo \"UNIVERSE=$THRIVE_SH_TEST_UNIVERSE\" >> .env &&
+                echo \"UNIVERSE=$LIFEOS_SH_TEST_UNIVERSE\" >> .env &&
                 echo \"ENV=staging\" >> .env &&
                 echo \"INSTANCE=$instance\" >> .env &&
                 echo \"DOMAIN=$gcp_dns_name\" >> .env &&
@@ -1422,74 +1422,74 @@ $(_thrive_sh_test_default_docker_image_env_append_ssh "$version" arm64 | sed 's/
                     cron_image="jupiter/$(jupiter_webapi_cron_image_name "$folder"):${version}-arm64"
                     echo "echo ${cron_env_var}=${cron_image} >> .env &&"
                 done)
-                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@thrive-test.xyz --non-interactive)
+                (sudo certbot certonly --standalone -d $gcp_dns_name --agree-tos --email test@lifeos-test.xyz --non-interactive)
             '"
     else
-        log error "Unknown docker source for ${THRIVE_SH_TEST_UNIVERSE}: $source"
+        log error "Unknown docker source for ${LIFEOS_SH_TEST_UNIVERSE}: $source"
         exit 1
     fi
 
     if [[ "$webapi_storage_engine" == "postgres" ]]; then
-        _thrive_sh_test_append_compose_postgres_env "$gcp_vm_name"
+        _lifeos_sh_test_append_compose_postgres_env "$gcp_vm_name"
     fi
 
-    _THRIVE_SH_TEST_CLEANUP_VM_NAME=$gcp_vm_name
-    trap "_thrive_sh_test_prepare_exit_cleanup" EXIT
+    _LIFEOS_SH_TEST_CLEANUP_VM_NAME=$gcp_vm_name
+    trap "_lifeos_sh_test_prepare_exit_cleanup" EXIT
 
-    log info "Starting Thrive on $gcp_vm_name"
-    _thrive_sh_test_log_remote_env "$gcp_vm_name"
+    log info "Starting LifeOS on $gcp_vm_name"
+    _lifeos_sh_test_log_remote_env "$gcp_vm_name"
     # shellcheck disable=SC2016
     gcloud compute ssh "$gcp_vm_name" \
-        --zone "$THRIVE_GCP_ZONE" \
-        --project "$THRIVE_GCP_PROJECT" \
-        --command "cd ~ && ${_THRIVE_SH_TEST_REMOTE_COMPOSE_ESC} up -d"
+        --zone "$LIFEOS_GCP_ZONE" \
+        --project "$LIFEOS_GCP_PROJECT" \
+        --command "cd ~ && ${_LIFEOS_SH_TEST_REMOTE_COMPOSE_ESC} up -d"
 
-    local thrive_host="${instance}${THRIVE_SH_TEST_DOMAIN}"
-    local thrive_webui_url="https://${thrive_host}"
-    local thrive_published_url="http://${thrive_host}:${PUBLISHED_TESTING_PORT}"
-    local thrive_webapi_url="http://${thrive_host}:${WEBAPI_TESTING_PORT}"
-    local thrive_api_url="https://${thrive_host}/api"
-    local thrive_docs_url="https://${thrive_host}/docs"
-    local thrive_mcp_url="https://${thrive_host}/mcp"
+    local lifeos_host="${instance}${LIFEOS_SH_TEST_DOMAIN}"
+    local lifeos_webui_url="https://${lifeos_host}"
+    local lifeos_published_url="http://${lifeos_host}:${PUBLISHED_TESTING_PORT}"
+    local lifeos_webapi_url="http://${lifeos_host}:${WEBAPI_TESTING_PORT}"
+    local lifeos_api_url="https://${lifeos_host}/api"
+    local lifeos_docs_url="https://${lifeos_host}/docs"
+    local lifeos_mcp_url="https://${lifeos_host}/mcp"
 
     if [[ "$should_wait" == "wait:all" ]]; then
-        wait_for_service_to_start webapi:srv "$thrive_webapi_url"
-        wait_for_service_to_start api "$thrive_api_url"
-        wait_for_service_to_start webui "$thrive_webui_url"
-        wait_for_service_to_start published "$thrive_published_url"
+        wait_for_service_to_start webapi:srv "$lifeos_webapi_url"
+        wait_for_service_to_start api "$lifeos_api_url"
+        wait_for_service_to_start webui "$lifeos_webui_url"
+        wait_for_service_to_start published "$lifeos_published_url"
         # Skip docs in wait:all — MkDocs is slow; matrix/itest callers do not need it up first.
-        wait_for_service_to_start mcp "$thrive_mcp_url"
+        wait_for_service_to_start mcp "$lifeos_mcp_url"
     fi
 
     if [[ ${should_wait} == "wait:webapi:srv" ]]; then
-        wait_for_service_to_start webapi:srv "$thrive_webapi_url"
+        wait_for_service_to_start webapi:srv "$lifeos_webapi_url"
     fi
 
     if [[ ${should_wait} == "wait:api" ]]; then
-        wait_for_service_to_start api "$thrive_api_url"
+        wait_for_service_to_start api "$lifeos_api_url"
     fi
 
     if [[ ${should_wait} == "wait:webui" ]]; then
-        wait_for_service_to_start webui "$thrive_webui_url"
+        wait_for_service_to_start webui "$lifeos_webui_url"
     fi
 
     if [[ ${should_wait} == "wait:published" ]]; then
-        wait_for_service_to_start published "$thrive_published_url"
+        wait_for_service_to_start published "$lifeos_published_url"
     fi
 
     if [[ ${should_wait} == "wait:docs" ]]; then
-        wait_for_service_to_start docs "$thrive_docs_url"
+        wait_for_service_to_start docs "$lifeos_docs_url"
     fi
 
     if [[ ${should_wait} == "wait:mcp" ]]; then
-        wait_for_service_to_start mcp "$thrive_mcp_url"
+        wait_for_service_to_start mcp "$lifeos_mcp_url"
     fi
 
     if [[ "$should_monit" == "monit" ]]; then
         gcloud compute ssh "$gcp_vm_name" \
-            --zone "$THRIVE_GCP_ZONE" \
-            --project "$THRIVE_GCP_PROJECT" \
-            --command "cd ~ && ${_THRIVE_SH_TEST_REMOTE_COMPOSE_ESC} logs -f"
+            --zone "$LIFEOS_GCP_ZONE" \
+            --project "$LIFEOS_GCP_PROJECT" \
+            --command "cd ~ && ${_LIFEOS_SH_TEST_REMOTE_COMPOSE_ESC} logs -f"
     fi
 }
 
@@ -1562,30 +1562,30 @@ get_dev_service_url() {
     cat "$RUN_ROOT/$instance/$service.url"
 }
 
-get_thrive_sh_test_webui_url() {
+get_lifeos_sh_test_webui_url() {
     local instance=$1
-    echo "https://${instance}${THRIVE_SH_TEST_DOMAIN}"
+    echo "https://${instance}${LIFEOS_SH_TEST_DOMAIN}"
 }
 
-get_thrive_production_webui_url() {
+get_lifeos_production_webui_url() {
     echo $HOSTED_GLOBAL_WEBUI_URL
 }
 
-get_thrive_staging_webui_url() {
+get_lifeos_staging_webui_url() {
     local instance=$1
     echo "https://jupiter-webui-${instance}.${GLOBAL_HOSTED_INFRA_ROOT}"
 }
 
-get_thrive_sh_test_published_url() {
+get_lifeos_sh_test_published_url() {
     local instance=$1
-    echo "http://${instance}${THRIVE_SH_TEST_DOMAIN}:${PUBLISHED_TESTING_PORT}"
+    echo "http://${instance}${LIFEOS_SH_TEST_DOMAIN}:${PUBLISHED_TESTING_PORT}"
 }
 
-get_thrive_production_published_url() {
+get_lifeos_production_published_url() {
     echo "$HOSTED_GLOBAL_PUBLISHED_URL"
 }
 
-get_thrive_staging_published_url() {
+get_lifeos_staging_published_url() {
     local instance=$1
     echo "https://jupiter-published-${instance}.${GLOBAL_HOSTED_INFRA_ROOT}"
 }
@@ -1602,22 +1602,22 @@ get_published_url_for_universe() {
         fi
         get_dev_service_url "$instance" "published"
         return 0
-    elif [[ "$universe" == "thrive-sh-test" ]]; then
+    elif [[ "$universe" == "lifeos-sh-test" ]]; then
         if [[ "$environment" != "staging" ]]; then
-            log error "Environment $environment is not supported for thrive-sh-test universe"
+            log error "Environment $environment is not supported for lifeos-sh-test universe"
             exit 1
         fi
-        get_thrive_sh_test_published_url "$instance"
+        get_lifeos_sh_test_published_url "$instance"
         return 0
-    elif [[ "$universe" == "thrive" ]]; then
+    elif [[ "$universe" == "lifeos" ]]; then
         if [[ "$environment" == "production" ]]; then
-            get_thrive_production_published_url
+            get_lifeos_production_published_url
             return 0
         elif [[ "$environment" == "staging" ]]; then
-            get_thrive_staging_published_url "$instance"
+            get_lifeos_staging_published_url "$instance"
             return 0
         else
-            log error "Environment $environment is not supported for thrive universe"
+            log error "Environment $environment is not supported for lifeos universe"
             exit 1
         fi
     elif [[ "$universe" =~ ^https?:// ]]; then
@@ -1645,22 +1645,22 @@ get_webui_url_for_universe() {
         fi
         get_dev_service_url "$instance" "webui"
         return 0
-    elif [[ "$universe" == "thrive-sh-test" ]]; then
+    elif [[ "$universe" == "lifeos-sh-test" ]]; then
         if [[ "$environment" != "staging" ]]; then
-            log error "Environment $environment is not supported for thrive-sh-test universe"
+            log error "Environment $environment is not supported for lifeos-sh-test universe"
             exit 1
         fi
-        get_thrive_sh_test_webui_url "$instance"
+        get_lifeos_sh_test_webui_url "$instance"
         return 0
-    elif [[ "$universe" == "thrive" ]]; then
+    elif [[ "$universe" == "lifeos" ]]; then
         if [[ "$environment" == "production" ]]; then
-            get_thrive_production_webui_url 
+            get_lifeos_production_webui_url 
             return 0
         elif [[ "$environment" == "staging" ]]; then
-            get_thrive_staging_webui_url "$instance"
+            get_lifeos_staging_webui_url "$instance"
             return 0
         else
-            log error "Environment $environment is not supported for thrive universe"
+            log error "Environment $environment is not supported for lifeos universe"
             exit 1
         fi
     elif [[ "$universe" =~ ^https?:// ]]; then
@@ -1676,16 +1676,16 @@ get_webui_url_for_universe() {
     fi
 }
 
-get_thrive_sh_test_webapi_url() {
+get_lifeos_sh_test_webapi_url() {
     local instance=$1
-    echo "http://${instance}${THRIVE_SH_TEST_DOMAIN}:${WEBAPI_TESTING_PORT}"
+    echo "http://${instance}${LIFEOS_SH_TEST_DOMAIN}:${WEBAPI_TESTING_PORT}"
 }
 
-get_thrive_production_webapi_url() {
+get_lifeos_production_webapi_url() {
     echo "$HOSTED_GLOBAL_WEBAPI_URL"
 }
 
-get_thrive_staging_webapi_url() {
+get_lifeos_staging_webapi_url() {
     local instance=$1
     echo "https://jupiter-webapi-srv-${instance}.${GLOBAL_HOSTED_INFRA_ROOT}"
 }
@@ -1702,22 +1702,22 @@ get_webapi_url_for_universe() {
         fi
         get_dev_service_url "$instance" "webapi:srv"
         return 0
-    elif [[ "$universe" == "thrive-sh-test" ]]; then
+    elif [[ "$universe" == "lifeos-sh-test" ]]; then
         if [[ "$environment" != "staging" ]]; then
-            log error "Environment $environment is not supported for thrive-sh-test universe"
+            log error "Environment $environment is not supported for lifeos-sh-test universe"
             exit 1
         fi
-        get_thrive_sh_test_webapi_url "$instance"
+        get_lifeos_sh_test_webapi_url "$instance"
         return 0
-    elif [[ "$universe" == "thrive" ]]; then
+    elif [[ "$universe" == "lifeos" ]]; then
         if [[ "$environment" == "production" ]]; then
-            get_thrive_production_webapi_url
+            get_lifeos_production_webapi_url
             return 0
         elif [[ "$environment" == "staging" ]]; then
-            get_thrive_staging_webapi_url "$instance"
+            get_lifeos_staging_webapi_url "$instance"
             return 0
         else
-            log error "Environment $environment is not supported for thrive universe"
+            log error "Environment $environment is not supported for lifeos universe"
             exit 1
         fi
     elif [[ "$universe" =~ ^https?:// ]]; then
@@ -1733,16 +1733,16 @@ get_webapi_url_for_universe() {
     fi
 }
 
-get_thrive_sh_test_api_url() {
+get_lifeos_sh_test_api_url() {
     local instance=$1
-    echo "https://${instance}${THRIVE_SH_TEST_DOMAIN}/api"
+    echo "https://${instance}${LIFEOS_SH_TEST_DOMAIN}/api"
 }
 
-get_thrive_production_api_url() {
+get_lifeos_production_api_url() {
     echo "$HOSTED_GLOBAL_API_URL"
 }
 
-get_thrive_staging_api_url() {
+get_lifeos_staging_api_url() {
     local instance=$1
     echo "https://jupiter-api-${instance}.${GLOBAL_HOSTED_INFRA_ROOT}"
 }
@@ -1759,22 +1759,22 @@ get_api_url_for_universe() {
         fi
         get_dev_service_url "$instance" "api"
         return 0
-    elif [[ "$universe" == "thrive-sh-test" ]]; then
+    elif [[ "$universe" == "lifeos-sh-test" ]]; then
         if [[ "$environment" != "staging" ]]; then
-            log error "Environment $environment is not supported for thrive-sh-test universe"
+            log error "Environment $environment is not supported for lifeos-sh-test universe"
             exit 1
         fi
-        get_thrive_sh_test_api_url "$instance"
+        get_lifeos_sh_test_api_url "$instance"
         return 0
-    elif [[ "$universe" == "thrive" ]]; then
+    elif [[ "$universe" == "lifeos" ]]; then
         if [[ "$environment" == "production" ]]; then
-            get_thrive_production_api_url
+            get_lifeos_production_api_url
             return 0
         elif [[ "$environment" == "staging" ]]; then
-            get_thrive_staging_api_url "$instance"
+            get_lifeos_staging_api_url "$instance"
             return 0
         else
-            log error "Environment $environment is not supported for thrive universe"
+            log error "Environment $environment is not supported for lifeos universe"
             exit 1
         fi
     elif [[ "$universe" =~ ^https?:// ]]; then
@@ -1790,16 +1790,16 @@ get_api_url_for_universe() {
     fi
 }
 
-get_thrive_sh_test_mcp_url() {
+get_lifeos_sh_test_mcp_url() {
     local instance=$1
-    echo "https://${instance}${THRIVE_SH_TEST_DOMAIN}/mcp"
+    echo "https://${instance}${LIFEOS_SH_TEST_DOMAIN}/mcp"
 }
 
-get_thrive_production_mcp_url() {
+get_lifeos_production_mcp_url() {
     echo "$HOSTED_GLOBAL_MCP_URL"
 }
 
-get_thrive_staging_mcp_url() {
+get_lifeos_staging_mcp_url() {
     local instance=$1
     echo "https://jupiter-mcp-${instance}.${GLOBAL_HOSTED_INFRA_ROOT}"
 }
@@ -1816,22 +1816,22 @@ get_mcp_url_for_universe() {
         fi
         get_dev_service_url "$instance" "mcp"
         return 0
-    elif [[ "$universe" == "thrive-sh-test" ]]; then
+    elif [[ "$universe" == "lifeos-sh-test" ]]; then
         if [[ "$environment" != "staging" ]]; then
-            log error "Environment $environment is not supported for thrive-sh-test universe"
+            log error "Environment $environment is not supported for lifeos-sh-test universe"
             exit 1
         fi
-        get_thrive_sh_test_mcp_url "$instance"
+        get_lifeos_sh_test_mcp_url "$instance"
         return 0
-    elif [[ "$universe" == "thrive" ]]; then
+    elif [[ "$universe" == "lifeos" ]]; then
         if [[ "$environment" == "production" ]]; then
-            get_thrive_production_mcp_url
+            get_lifeos_production_mcp_url
             return 0
         elif [[ "$environment" == "staging" ]]; then
-            get_thrive_staging_mcp_url "$instance"
+            get_lifeos_staging_mcp_url "$instance"
             return 0
         else
-            log error "Environment $environment is not supported for thrive universe"
+            log error "Environment $environment is not supported for lifeos universe"
             exit 1
         fi
     elif [[ "$universe" =~ ^https?:// ]]; then

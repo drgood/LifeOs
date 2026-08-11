@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * An instance for a Thrive application.
+ * An instance for a LifeOS application.
  */
 export type Instance = string;

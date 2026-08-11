@@ -1,13 +1,13 @@
 # Clients
 
-There are multiple ways for interacting with Thrive.
+There are multiple ways for interacting with LifeOS.
 
 ## The Web App
 
-There is a Thrive web app that you can [access
+There is a LifeOS web app that you can [access
 online](https://app.get-thriving.com).It only works in [global hosted
 mode](hosting-options.md) or self hosted mode,and will store all the account's
-and workspace's data on infrastructure run by theThrive organisation. This is
+and workspace's data on infrastructure run by theLifeOS organisation. This is
 the prefferedway to use the system, both for ergonomic and ease of access
 reasons.
 
@@ -19,7 +19,7 @@ It currently works on MacOS in global hosted and self hosted mode.
 
 ## The Mobile App (iOS, Android)
 
-Thrive is also available as a mobile app for both iOS and Android devices.The
+LifeOS is also available as a mobile app for both iOS and Android devices.The
 mobile app works in global hosted and self hosted modes, providingaccess to your
 workspaceon the go. You can download it from the respective app stores.
 
@@ -37,14 +37,14 @@ Works in the global hosted and self hosted mode.
 
 ## The CLI
 
-There is a Thrive CLI app that you can [dowload](../how-tos/install.md). It only
+There is a LifeOS CLI app that you can [dowload](../how-tos/install.md). It only
 works in[local mode](hosting-options.md) and will store all the account's and
 workspace'sdata on your local machine. Otherwise all functionality is the same.
 
 You can run
 
 ```bash
-thrive --help
+lifeos --help
 ```
 
 To get online help from the app.
@@ -52,13 +52,13 @@ To get online help from the app.
 A typical command interaction might look like:
 
 ```bash
-thrive inbox-task-show
-thrive inbox-task-update --id 5 --status done
-thrive gc
-thrive report
+lifeos inbox-task-show
+lifeos inbox-task-update --id 5 --status done
+lifeos gc
+lifeos report
 ```
 
 ## The API
 
-There is an API for programmatic access to Thrive too. The
+There is an API for programmatic access to LifeOS too. The
 [dedicated section](api.md) goes into much more detail.

@@ -31,7 +31,7 @@ active, any previously active vision is automatically moved to _Old_.
 ## Content
 
 A Vision has a single **note** attached to it, which is where you write its
-actual content. Thrive does not impose any structure on this note — use
+actual content. LifeOS does not impose any structure on this note — use
 whatever format works best for you (prose, bullet points, sections for
 different life domains, etc.).
 

@@ -24,5 +24,5 @@ In order to perform garbage collection in the webapp you need to go to the
 The same thing can be achieved with the  `gc` command of the CLI, like so:
 
 ```bash
-thrive gc
+lifeos gc
 ```

@@ -1,9 +1,9 @@
 ---
 site_name: !ENV PUBLIC_NAME
-site_description: "Documentation for Thrive, the life planning tool"
+site_description: "Documentation for LifeOS, the life planning tool"
 site_author: !ENV AUTHOR
 copyright: !ENV COPYRIGHT
-repo_url: https://github.com/get-thriving/thrive
+repo_url: https://github.com/drgood/LifeOs
 repo_name: GitHub
 
 use_directory_urls: true

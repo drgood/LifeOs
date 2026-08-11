@@ -1,13 +1,13 @@
 # Feature Flags
 
-Thrive can be quite overwhealming with its feature set and the various
+LifeOS can be quite overwhealming with its feature set and the various
 interaction modes betweeneach feature. At the same time, not everyone needs
 everything from the tool. Some might use itprimarily for short term work, others
 to plan out their life, while still others might focus ontracking and recording
 things.
 
 To account for this, the feature set visible for a user in workspace can be
-configured.Thus you can customize your Thrive experience, and keep only the
+configured.Thus you can customize your LifeOS experience, and keep only the
 features you need.And of course, you can add and remove features at any time.
 
 Indeed, **the backing data is never lost**. If you disable a feature, then all

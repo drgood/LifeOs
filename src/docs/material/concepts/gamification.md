@@ -1,6 +1,6 @@
 # Gamification
 
-Thrive has a simple notion of
+LifeOS has a simple notion of
 [gamification](https://en.wikipedia.org/wiki/Gamification) built in.It is
 optional though, see below.
 
@@ -21,7 +21,7 @@ There's also a random "lucky puppy" bonus you get from time to time on
 successful tasks. It is worthone point.
 
 The points you score add up over time. There's a daily, weekly, monthly,
-quarterly, yearly and lifetimetotal scores that Thrive tracks.
+quarterly, yearly and lifetimetotal scores that LifeOS tracks.
 
 You can view the daily and weekly score summary in the Web UI:
 

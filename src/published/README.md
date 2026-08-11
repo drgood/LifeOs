@@ -1,3 +1,3 @@
 # Published
 
-Remix service that hosts and renders Thrive public (published) share pages.
+Remix service that hosts and renders LifeOS public (published) share pages.

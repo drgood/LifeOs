@@ -13,7 +13,7 @@ from jupiter.framework.realm.standard import (
 from jupiter.framework.value import AtomicValue, hashable_value
 
 _UNIVERSE_RE: Final[re.Pattern[str]] = re.compile(r"^[a-z0-9-]+$")
-_THRIVE_UNIVERSE: Final[str] = "thrive"
+_LIFEOS_UNIVERSE: Final[str] = "lifeos"
 _DEV_UNIVERSE: Final[str] = "dev"
 
 
@@ -37,9 +37,9 @@ class Universe(AtomicValue[str]):
         """The string representation of the universe."""
         return self.the_universe
 
-    def is_thrive(self) -> bool:
-        """Whether this is the Thrive universe."""
-        return self.the_universe == _THRIVE_UNIVERSE
+    def is_lifeos(self) -> bool:
+        """Whether this is the LifeOS universe."""
+        return self.the_universe == _LIFEOS_UNIVERSE
 
     def is_dev(self) -> bool:
         """Whether this is the dev universe."""
@@ -48,7 +48,7 @@ class Universe(AtomicValue[str]):
     @property
     def hosting(self) -> Hosting:
         """The hosting of this universe."""
-        if self.is_thrive():
+        if self.is_lifeos():
             return Hosting.HOSTED_GLOBAL
         if self.is_dev():
             return Hosting.LOCAL

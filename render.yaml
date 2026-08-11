@@ -7,7 +7,7 @@ envVarGroups:
   - name: jupiter-webapi-config
     envVars:
       - key: UNIVERSE
-        value: thrive
+        value: lifeos
       - key: ENV
         value: production
         previewValue: staging
@@ -39,7 +39,7 @@ envVarGroups:
         value: resend
         previewValue: noop
       - key: RESEND_FROM_EMAIL
-        value: "Thrive <hello@get-thriving.com>"
+        value: "LifeOS <hello@get-thriving.com>"
   - name: jupiter-webapi-secrets
     envVars:
       - key: ALGOLIA_APP_ID
@@ -89,7 +89,7 @@ services:
     plan: starter
   envVars:
     - key: UNIVERSE
-      value: thrive
+      value: lifeos
     - key: ENV
       value: production
       previewValue: staging
@@ -162,7 +162,7 @@ services:
     plan: starter
   envVars:
     - key: UNIVERSE
-      value: thrive
+      value: lifeos
     - key: ENV
       value: production
       previewValue: staging
@@ -523,7 +523,7 @@ services:
     plan: starter
   envVars:
     - key: UNIVERSE
-      value: thrive
+      value: lifeos
     - key: ENV
       value: production
       previewValue: staging
@@ -567,7 +567,7 @@ services:
     plan: starter
   envVars:
     - key: UNIVERSE
-      value: thrive
+      value: lifeos
     - key: ENV
       value: production
       previewValue: staging
@@ -600,7 +600,7 @@ services:
     generation: automatic
   envVars:
     - key: UNIVERSE
-      value: thrive
+      value: lifeos
     - key: ENV
       value: production
       previewValue: staging

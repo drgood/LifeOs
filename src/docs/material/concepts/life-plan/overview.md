@@ -1,6 +1,6 @@
 # Life Plan
 
-The _Life Plan_ is the long-horizon planning layer in Thrive. Where inbox
+The _Life Plan_ is the long-horizon planning layer in LifeOS. Where inbox
 tasks handle today's work and big plans cover the next few weeks or months,
 the Life Plan is where you step back and think about the whole arc of your
 life — who you want to be, what you want to achieve, and how the years and
@@ -23,7 +23,7 @@ The Life Plan gives you:
 - A [Life Weeks](life-weeks.md) grid to keep perspective on the finite
   nature of time.
 
-Everything in the Life Plan feeds downward into the rest of Thrive. Aspects
+Everything in the Life Plan feeds downward into the rest of LifeOS. Aspects
 group tasks, habits, chores, and big plans. Goals are associated with
 aspects. Chapters reference milestones. This makes the Life Plan the
 connective tissue of the whole system.
@@ -41,7 +41,7 @@ The Life Plan stores two key settings:
 The Life Plan supports an optional _evaluation_ workflow that reminds you to
 step back and review your vision, goals, and chapters at regular intervals.
 
-When enabled, Thrive generates an evaluation inbox task at a chosen cadence:
+When enabled, LifeOS generates an evaluation inbox task at a chosen cadence:
 monthly, quarterly, or yearly. You configure:
 
 - **Eval Approach** — `Task` (generate a reminder task) or `None` (disabled).

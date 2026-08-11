@@ -1,9 +1,9 @@
 # Pomodoro Timer
 
-Thrive offers a basic [Pomodoro
+LifeOS offers a basic [Pomodoro
 timer](https://en.wikipedia.org/wiki/Pomodoro_Technique).You can use it during
 your work, instead of an external tool.
 
 ![Timer](../assets/pomodoro-timer.png)
 
-A CLI command also exists invoked via `thrive pomodoro`.
+A CLI command also exists invoked via `lifeos pomodoro`.

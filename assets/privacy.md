@@ -2,7 +2,7 @@
 
 **Effective Date:** 15 Dec 2025
 
-At Thrive, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information.
+At LifeOS, we value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information.
 
 ---
 

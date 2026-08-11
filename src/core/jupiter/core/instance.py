@@ -16,7 +16,7 @@ _TO_FILL_INSTANCE: Final[str] = "TO-FILL"
 
 @hashable_value
 class Instance(AtomicValue[str]):
-    """An instance for a Thrive application."""
+    """An instance for a LifeOS application."""
 
     the_instance: str
 

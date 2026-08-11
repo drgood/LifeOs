@@ -8,7 +8,7 @@ that allows you to do said development.
 ## Naming
 
 Across this project we'll use Jupiter as the codename for the project. Anything technical
-or non-user facing will use this name. Conversely, Thrive should just appear in the
+or non-user facing will use this name. Conversely, LifeOS should just appear in the
 application copy, images, legal material, etc.
 
 ## Prepare For Development

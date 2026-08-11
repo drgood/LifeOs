@@ -1,8 +1,8 @@
 # Collaborate on an Entity
 
-This how-to walks through sharing a workspace entity with another Thrive user,
+This how-to walks through sharing a workspace entity with another LifeOS user,
 responding to invites and access requests, and ending access. Recipients need
-their own Thrive account.
+their own LifeOS account.
 
 For background, see [Collaboration](../concepts/collaboration.md). For public
 guest links (no account), see [Share an Entity](share-an-entity.md) instead.
@@ -75,5 +75,5 @@ copy.
   person should edit.
 * Keep an eye on **Core → Collaboration** (or the home widget) so invites and
   requests do not sit unanswered.
-* Collaboration is between Thrive users. For people without accounts, use
+* Collaboration is between LifeOS users. For people without accounts, use
   [Publish](../concepts/publish.md).

@@ -1,11 +1,11 @@
 # Features Map
 
-There are many ways to run Thrive, as detailed in
+There are many ways to run LifeOS, as detailed in
 [hosting](concepts/hosting-options.md). Not all features or surfaces are going to
 be availabe in all modes, due to manyof them requiring specialized
 infrastructure, or some level of centralised control.
 
-Thrive has a set of _core features_ that basically describe the
+LifeOS has a set of _core features_ that basically describe the
 various _things_ you can do with it.
 
 | Core Feature | Global Hosted | Self Hosted | Local |
@@ -41,7 +41,7 @@ are included when Life Plan is enabled:
 | Life Plan Eval Tasks | ✅ | ✅ | ❌ |
 
 There are a number of _cross cutting features_ that interact withall of the
-others and give an extra boost of usefulness to Thrive.
+others and give an extra boost of usefulness to LifeOS.
 
 | Cross-Cutting Featurs | Global Hosted | Self Hosted | Local |
 | --------- | -------------- | ------------- | -------- |
@@ -57,7 +57,7 @@ others and give an extra boost of usefulness to Thrive.
 | Auto Garbage Collection | ✅ | ✅ | ❌ |
 | API | ✅ | ✅ | ❌ |
 
-Thrive is a piece of software in the modern world, and as such itcomes
+LifeOS is a piece of software in the modern world, and as such itcomes
 with a number of _surfaces_ that you can use to interact with it.
 The core stays the same across years and decades, but the surfaces
 will come and go.

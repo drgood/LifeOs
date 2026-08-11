@@ -1,6 +1,6 @@
 # API
 
-Thrive offers an API for accessing it programmatically. It is a
+LifeOS offers an API for accessing it programmatically. It is a
 typical REST API, it requires an API key to access, and it offers
 Python, Node, and (in the future) more clients for more ergonomic
 access from your favorite programming language.

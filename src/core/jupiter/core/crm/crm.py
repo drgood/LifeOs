@@ -13,7 +13,7 @@ from jupiter.framework.value import CompositeValue, value
 
 @dataclass(frozen=True)
 class CrmDeploymentContext:
-    """Universe, environment, and instance for the running Thrive deployment.
+    """Universe, environment, and instance for the running LifeOS deployment.
 
     CRM implementations should persist these via ``str()`` on each value
     (e.g. Wix extended-field items use keys like ``custom.<field-key>``).

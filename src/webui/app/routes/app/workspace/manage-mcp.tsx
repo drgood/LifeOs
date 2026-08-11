@@ -67,7 +67,7 @@ export default function ManageMcp() {
           <SectionCard title="MCP">
             <Typography variant="body1">
               Use MCP (Model Context Protocol) to connect AI assistants like
-              Claude, Cursor, or ChatGPT to your Thrive workspace. Create an MCP
+              Claude, Cursor, or ChatGPT to your LifeOS workspace. Create an MCP
               key below and configure your AI assistant with it, following the
               instructions in the docs{" "}
               <DocsHelp size="small" subject={DocsHelpSubject.MCP} />.

@@ -4,7 +4,7 @@
 
 ### Overview
 
-Thrive (codenamed Jupiter) is a life planning tool with a monorepo containing:
+LifeOS (codenamed Jupiter) is a life planning tool with a monorepo containing:
 
 | Service | Tech |
 |---|---|

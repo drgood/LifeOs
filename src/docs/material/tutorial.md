@@ -2,17 +2,17 @@
 
 ## Access
 
-First, go to the [Thrive](https://app.get-thriving.com). This is the _hosted_
-versionof Thrive, which is the recommended way to start. If you're looking for a
+First, go to the [LifeOS](https://app.get-thriving.com). This is the _hosted_
+versionof LifeOS, which is the recommended way to start. If you're looking for a
 _local_ install,then checkout [installation instructions](how-tos/install.md).
 Everything below should work the same.
 
 ## Create A Workspace
 
-The _workspace_ is where all your work in Thrive happens. You'll first need to
+The _workspace_ is where all your work in LifeOS happens. You'll first need to
 create one.
 
-On accessing Thrive you should just see a basic button which you _need to
+On accessing LifeOS you should just see a basic button which you _need to
 click_.
 
 ![Go To Workspace](assets/tutorial-go-to-workspace.png)
@@ -52,7 +52,7 @@ Switch over to the `Kanban By Eisen` view and drag and drop the task to the
 
 ## Congrats
 
-Congrats! You created your workspace and performed your first task on Thrive.
+Congrats! You created your workspace and performed your first task on LifeOS.
 It's a big achievement!
 
 You are now equiped with this fundamental knowledge. Now you can play around, or
@@ -60,4 +60,4 @@ read the various partsof this guide to get yourself familiarized with the
 possibilities. Checkout [concepts](concepts/overview.md)and
 [how-tos](how-tos/install.md) for this more in depth information.
 
-Welcome to Thrive and happy planning!
+Welcome to LifeOS and happy planning!

@@ -1,6 +1,6 @@
 # Search
 
-Thrive has a generic search across entities (inbox tasks, journals, metrics, and
+LifeOS has a generic search across entities (inbox tasks, journals, metrics, and
 so on): match by name and optional note snippets, with filters for entity type,
 archived items, and date ranges.
 
@@ -13,5 +13,5 @@ separate Search screen under Tools anymore.
 
 ## CLI
 
-A CLI command also exists, invoked via `thrive search`, with equivalent search
+A CLI command also exists, invoked via `lifeos search`, with equivalent search
 and filter behaviour for scripting and terminal use.

@@ -4,11 +4,11 @@
 describes> one way of doing things. There are more that I'd like to add in the
 future!
 
-Thrive natively support self-hosting, though at this moment only via the webapp,
+LifeOS natively support self-hosting, though at this moment only via the webapp,
 PWA, anddesktop app surfaces. This document presents a number of alternative
 ways to achieve this.
 
-**Self-hosting** means you are running the Thrive application on your _own
+**Self-hosting** means you are running the LifeOS application on your _own
 infrastructure and
 servers_ rather than using the [hosted version](https://get-thriving.com). This
 gives you full control over your data and the application, but requires
@@ -23,7 +23,7 @@ privacy.
 
 ## With A Linux VPS Via Docker (Hetzner, DigitalOcean, etc)
 
-There's many ways to self-host Thrive, but running it on a Linux VPS via Docker
+There's many ways to self-host LifeOS, but running it on a Linux VPS via Docker
 is both general and flexibile. And also sufficiently high-level that even folks
 that are not software developers can follow along.
 
@@ -52,7 +52,7 @@ out. The main machine might have 128 cores and 256 GB of RAM, but they rent
 it in increments of 2 cores and 4 GB of RAM to their customers. Each customer
 runs a separate OS that is _totally_ separate from any other's on that machine.
 
-For running Thrive, a basic VPS with 1-2 GB RAM and 1 CPU core should be
+For running LifeOS, a basic VPS with 1-2 GB RAM and 1 CPU core should be
 sufficientfor personal use. The providers above all offer plans starting around
 $5-10/month.
 
@@ -76,13 +76,13 @@ Linux distribution.
 
 Your VPS will typically be accessible via an [IP
 Address](https://en.wikipedia.org/wiki/IP_address) such as `32.114.15.21`. You'll
-probably want a domain like `my-thrive-instance.com` so accessing your instance
+probably want a domain like `my-lifeos-instance.com` so accessing your instance
 is simpler and more secure (because we'll also get a certificate for it).
 
 So instead of going to something like `http://32.114.15.21` to work, you
-canvisit to a much nicer `https://my-thrive-instance.com`.
+canvisit to a much nicer `https://my-lifeos-instance.com`.
 
-The standard setup for Thrive requires a domain and a certificate, but it
+The standard setup for LifeOS requires a domain and a certificate, but it
 also offers a way of running things without them. Also, if you've already got a
 VPN and have setup a domain for it, you can adopt to steps to easily make it
 work with them.
@@ -115,12 +115,12 @@ sudo certbot certonly --standalone
 ```
 
 Which will ask you about the domain name you wish to obtain the certificatefor.
-Enter your domain (say `my-thrive-instance.com`) and, if you've configured the
+Enter your domain (say `my-lifeos-instance.com`) and, if you've configured the
 DNS settings correctly, you'll get two new files in:
 
 ```bash
-/etc/letsencrypt/live/my-thrive-instance.com/fullchain.pem
-/etc/letsencrypt/live/my-thrive-instance.com/privkey.pem
+/etc/letsencrypt/live/my-lifeos-instance.com/fullchain.pem
+/etc/letsencrypt/live/my-lifeos-instance.com/privkey.pem
 ```
 
 Don't forget to setup auto renewal from the instructions! Otherwise
@@ -130,33 +130,33 @@ force folks to be _on top of_ domain renewals!
 ### Preparation
 
 With the groundwork out of the way, we can actually do something that is specific
-to Thrive.
+to LifeOS.
 
 First, you need to download some configuration files to your machine. Putting
 these files in your home directory should be enough:
 
 ```bash
-wget https://github.com/get-thriving/thrive/releases/latest/download/compose.yaml
-wget https://github.com/get-thriving/thrive/releases/latest/download/nginx.conf
-wget https://github.com/get-thriving/thrive/releases/latest/download/webui.conf
-wget https://github.com/get-thriving/thrive/releases/latest/download/webui.nodomain.conf
+wget https://github.com/drgood/LifeOs/releases/latest/download/compose.yaml
+wget https://github.com/drgood/LifeOs/releases/latest/download/nginx.conf
+wget https://github.com/drgood/LifeOs/releases/latest/download/webui.conf
+wget https://github.com/drgood/LifeOs/releases/latest/download/webui.nodomain.conf
 ```
 
 It's instructive to inspect them, and you are free to modify them, but there
 should not be any need. These are standard Docker compose configs (a way to
 run  multiple Docker images at once) and Nginx  config (a robust web server).
 
-There is some configuration that's specific to your instance of Thrive
+There is some configuration that's specific to your instance of LifeOS
 that you'll need to provide though. You'll need to create and edit an `.env` file
 like so:
 
 ```bash
 touch .env
-echo "PUBLIC_NAME=Horia's Thrive" >> .env # Displayed publicly
-echo "UNIVERSE=my-thrive-instance" >> .env # Use your own name here
+echo "PUBLIC_NAME=Horia's LifeOS" >> .env # Displayed publicly
+echo "UNIVERSE=my-lifeos-instance" >> .env # Use your own name here
 echo "ENV=production" >> .env # Use your own name here
 echo "INSTANCE=Horia" >> .env # Use your own name here
-echo "DOMAIN=my-thrive-instance.com" >> .env # Use your own value here
+echo "DOMAIN=my-lifeos-instance.com" >> .env # Use your own value here
 echo "AUTH_TOKEN_SECRET=$(openssl rand -base64 32)" >> .env
 echo "SESSION_COOKIE_SECRET=$(openssl rand -base64 32)" >> .env
 ```
@@ -164,11 +164,11 @@ echo "SESSION_COOKIE_SECRET=$(openssl rand -base64 32)" >> .env
 When inspecting the `.env` file, it should look something like this:
 
 ```text
-PUBLIC_NAME=Horia's Thrive
-UNIVERSE=my-thrive-instance
+PUBLIC_NAME=Horia's LifeOS
+UNIVERSE=my-lifeos-instance
 ENV=production
 INSTANCE=Horia
-DOMAIN=my-thrive-instance.com
+DOMAIN=my-lifeos-instance.com
 AUTH_TOKEN_SECRET=s6cfvG3E3vyzXjtIM/1I6+t9oM9pGBC6GG0O9L7XmiY=
 SESSION_COOKIE_SECRET=FI3X/vjPJCUUeH+tu2OvhCQn7i1HyiVV2Vl4g/ce9DQ=
 ```
@@ -208,18 +208,18 @@ Attaching to frontend-1, webapi-1, webui-1
 webui-1     | ================================================================================
 webui-1     | Starting Jupiter WebUI:
 webui-1     |   Version: 1.3.1
-webui-1     |   Universe: my-thrive-instance
+webui-1     |   Universe: my-lifeos-instance
 webui-1     |   Environment: production
-webui-1     |   Instance: Horia's Thrive
+webui-1     |   Instance: Horia's LifeOS
 webui-1     |   Hosting: self-hosted
 webui-1     | ================================================================================
 ... output omitted
 webapi-1    | ================================================================================
 webapi-1    | Starting Jupiter WebAPI:
 webapi-1    |   Version: 1.1.4
-webapi-1    |   Universe: my-thrive-instance
+webapi-1    |   Universe: my-lifeos-instance
 webapi-1    |   Environment: production
-webapi-1    |   Instance: Horia's Thrive
+webapi-1    |   Instance: Horia's LifeOS
 webapi-1    |   Hosting: self-hosted
 webapi-1    | ================================================================================
 ... output omitted
@@ -228,14 +228,14 @@ webapi-1    | 2025-03-09 16:17:03 INFO     Uvicorn running ...
 webui-1     | Remix App Server started at http://localhost:2000 (http://0.0.0.0:2000)
 ```
 
-This signals that the services making up Thrive are running and healthy. It
+This signals that the services making up LifeOS are running and healthy. It
 should take less than a minute to get to this output. If there's any
 errors, you're free to debug them, or reach out on our channels (GitHub issues,
 Discord, etc) for help.
 
 ### Testing & Surfaces
 
-You can now access thrive by visiting the IP address or domain associated with
+You can now access lifeos by visiting the IP address or domain associated with
 your VPS.
 
 Currently only the webapp, desktop app, and PWA are supported ways of
@@ -273,14 +273,14 @@ available for the self-hosted version.
 
 ### Updating
 
-To to a newer version of Thrive, run the following command:
+To to a newer version of LifeOS, run the following command:
 
 ```bash
 docker compose pull
 ```
 
 If there's new Docker images they will be pulled. You can then restart the
-Thrive instance via:
+LifeOS instance via:
 
 ```bash
 sudo docker compose down
@@ -288,7 +288,7 @@ sudo docker compose up -d
 sudo docker compose logs -f
 ```
 
-Thrive is built in such a way that it will ensure there's a smooth update, and
+LifeOS is built in such a way that it will ensure there's a smooth update, and
 allcomponents are updated and made compatible with the new version.
 
 ## With A High-Level Hosting Service (Render, Vercel, Genezio, etc.)
@@ -297,7 +297,7 @@ WIP
 
 ## More Alternatives
 
-Thrive is developed on MacOS with a suite of relatively cross-platform
+LifeOS is developed on MacOS with a suite of relatively cross-platform
 technologies, and the hosted service runs on [render.com](https://render.com). If
 you need more than the VPS setup, it's probably doable, but requires a bit of
 extra elbowgrease. Contact us and we'll get it sorted.

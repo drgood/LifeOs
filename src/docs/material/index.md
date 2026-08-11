@@ -1,8 +1,8 @@
-# Thrive
+# LifeOS
 
 ## About
 
-Thrive is a tool for _life planning_. It provides goals management, task
+LifeOS is a tool for _life planning_. It provides goals management, task
 tracking, work planning,habit building, a journal, chores management, lists,
 metrics, a personal relationship manager, andmuch more. All in a unified
 package.
@@ -46,4 +46,4 @@ And finally, a timeplan feature:
 ## Further Reading
 
 Follow the [tutorial](tutorial.md) or [concepts](concepts/overview.md) to get a
-feeling for what Thrive can do.
+feeling for what LifeOS can do.

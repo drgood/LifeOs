@@ -1,10 +1,10 @@
 import { Hosting, Universe } from "@jupiter/webapi-client";
 
-const THRIVE_UNIVERSE = "thrive";
+const LIFEOS_UNIVERSE = "lifeos";
 const DEV_UNIVERSE = "dev";
 
-export function isThriveUniverse(universe: Universe): boolean {
-  return universe === THRIVE_UNIVERSE;
+export function isLifeosUniverse(universe: Universe): boolean {
+  return universe === LIFEOS_UNIVERSE;
 }
 
 export function isDevUniverse(universe: Universe): boolean {
@@ -12,7 +12,7 @@ export function isDevUniverse(universe: Universe): boolean {
 }
 
 export function getHosting(universe: Universe): Hosting {
-  if (isThriveUniverse(universe)) {
+  if (isLifeosUniverse(universe)) {
     return Hosting.HOSTED_GLOBAL;
   }
   if (isDevUniverse(universe)) {

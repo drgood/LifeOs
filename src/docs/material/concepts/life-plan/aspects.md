@@ -2,7 +2,7 @@
 
 A _Aspect_ is a long-lived container for work. It acts as a label that
 groups tasks, habits, chores, and big plans together, and connects the
-day-to-day work of Thrive to the long-horizon thinking of the
+day-to-day work of LifeOS to the long-horizon thinking of the
 [Life Plan](overview.md).
 
 ## Purpose

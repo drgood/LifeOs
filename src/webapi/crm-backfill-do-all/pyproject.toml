@@ -1,7 +1,7 @@
 [project]
 name = "jupiter-webapi-crm-backfill-do-all"
 version = "0.1.0"
-description = "A Web RPC-ish API for Thrive."
+description = "A Web RPC-ish API for LifeOS."
 authors = [{ name = "Mike Bestcat", email = "mike@get-thriving.com" }]
 requires-python = ">=3.13,<4"
 readme = "README.md"
@@ -23,7 +23,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://get-thriving.com"
-Repository = "https://github.com/get-thriving/thrive"
+Repository = "https://github.com/drgood/LifeOs"
 Documentation = "https://docs.get-thriving.com"
 
 [dependency-groups]

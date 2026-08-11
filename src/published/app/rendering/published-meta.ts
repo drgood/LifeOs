@@ -3,7 +3,7 @@ import type { Note } from "@jupiter/webapi-client";
 import { publishOwnerEntityTagName } from "#/core/common/sub/publish/publish-owner-type-name";
 import { noteContentPreviewPlainText } from "#/core/common/sub/notes/note-content-plain-text";
 
-export const PUBLISHED_SITE_NAME = "Thrive";
+export const PUBLISHED_SITE_NAME = "LifeOS";
 export const PUBLISHED_DESCRIPTION_MAX_CHARS = 160;
 
 export type PublishedPageMeta = {

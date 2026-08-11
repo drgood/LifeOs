@@ -19,9 +19,9 @@ _WIX_EXTENDED_FIELDS_QUERY_URL = (
     "https://www.wixapis.com/contacts/v4/extended-fields/query"
 )
 
-_UNIVERSE_FIELD_DISPLAY_NAME = "Thrive Universe"
-_ENV_FIELD_DISPLAY_NAME = "Thrive Environment"
-_INSTANCE_FIELD_DISPLAY_NAME = "Thrive Instance"
+_UNIVERSE_FIELD_DISPLAY_NAME = "LifeOS Universe"
+_ENV_FIELD_DISPLAY_NAME = "LifeOS Environment"
+_INSTANCE_FIELD_DISPLAY_NAME = "LifeOS Instance"
 
 _ENV_UNIVERSE_FIELD_KEY = "WIX_CRM_UNIVERSE_FIELD_KEY"
 _ENV_ENV_FIELD_KEY = "WIX_CRM_ENV_FIELD_KEY"

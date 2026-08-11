@@ -46,7 +46,7 @@ export function UserFeatureFlagsEditor(props: UserFeatureFlagsEditorProps) {
             )}`;
             break;
           case FeatureControl.ALWAYS_OFF_TECH:
-            extraLabel = "Cannot enable, due to Thrive technical issues";
+            extraLabel = "Cannot enable, due to LifeOS technical issues";
             break;
           case FeatureControl.USER:
             break;
@@ -126,7 +126,7 @@ export function WorkspaceFeatureFlagsEditor(
             )}`;
             break;
           case FeatureControl.ALWAYS_OFF_TECH:
-            extraLabel = "Cannot enable, due to Thrive technical issues";
+            extraLabel = "Cannot enable, due to LifeOS technical issues";
             break;
           case FeatureControl.USER:
             break;

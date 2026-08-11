@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-#MISE description="Run integration tests across run modes (PM2, Docker, thrive-sh-test) and WebAPI storage engines (sqlite, postgres)"
+#MISE description="Run integration tests across run modes (PM2, Docker, lifeos-sh-test) and WebAPI storage engines (sqlite, postgres)"
 #USAGE flag "--instance <instance>" help="Base Jupiter instance name; each matrix cell uses <base>-<runner>-<engine> (default: random codename)"
 #USAGE complete "instance" run="./tasks/run/instance/_list-fast.sh"
 #USAGE flag "--headed" help="Run tests in headed mode"
@@ -9,9 +9,9 @@
 #USAGE flag "--log <log>" default="info" help="Log output" {
 #USAGE   choices "info" "debug" "trace"
 #USAGE }
-#USAGE flag "--skip-thrive-sh-test" help="Skip thrive-sh-test universe cells (GCP VM); PM2 and Docker cells still run"
+#USAGE flag "--skip-lifeos-sh-test" help="Skip lifeos-sh-test universe cells (GCP VM); PM2 and Docker cells still run"
 #USAGE flag "--clear-first" help="Clear instance data before each stack start (same semantics as run:srv)"
-#USAGE flag "--source <source>" default="local" help="Jupiter image/source for run:srv (reuse: thrive-sh-test only)" {
+#USAGE flag "--source <source>" default="local" help="Jupiter image/source for run:srv (reuse: lifeos-sh-test only)" {
 #USAGE   choices "local" "registry" "reuse"
 #USAGE }
 #USAGE flag "--version <version>" default="latest" help="Jupiter version when source is registry"
@@ -20,7 +20,7 @@
 : "${usage_headed:=}"
 : "${usage_filter:=}"
 : "${usage_pytest_args:=}"
-: "${usage_skip_thrive_sh_test:=}"
+: "${usage_skip_lifeos_sh_test:=}"
 : "${usage_clear_first:=}"
 : "${usage_source:=}"
 : "${usage_version:=}"
@@ -127,7 +127,7 @@ run_dev_matrix_cell() {
     )
 }
 
-run_thrive_sh_test_matrix_cell() {
+run_lifeos_sh_test_matrix_cell() {
     local storage_engine=$1
     local instance="${matrix_base}-thsh-${storage_engine}"
 
@@ -140,7 +140,7 @@ run_thrive_sh_test_matrix_cell() {
     docs_port=$(get_free_port)
     mcp_port=$(get_free_port)
 
-    log info "=== Matrix cell: universe=thrive-sh-test storage=$storage_engine instance=$instance ==="
+    log info "=== Matrix cell: universe=lifeos-sh-test storage=$storage_engine instance=$instance ==="
 
     (
         set -e -o pipefail
@@ -152,7 +152,7 @@ run_thrive_sh_test_matrix_cell() {
         webapi_auth_provider=local
         webapi_email_sender=noop
         run_jupiter_webapp \
-            thrive-sh-test \
+            lifeos-sh-test \
             "$instance" \
             "$webapi_port" \
             "$webapi_postgres_port" \
@@ -174,7 +174,7 @@ run_thrive_sh_test_matrix_cell() {
             "$webapi_crm" \
             "$webapi_auth_provider" \
             "$webapi_email_sender"
-        run_int thrive-sh-test staging "$instance"
+        run_int lifeos-sh-test staging "$instance"
     )
 }
 
@@ -184,12 +184,12 @@ for run_mode in pm2 docker; do
     done
 done
 
-if [[ -z "${usage_skip_thrive_sh_test:-}" ]]; then
+if [[ -z "${usage_skip_lifeos_sh_test:-}" ]]; then
     for storage_engine in sqlite postgres; do
-        run_thrive_sh_test_matrix_cell "$storage_engine"
+        run_lifeos_sh_test_matrix_cell "$storage_engine"
     done
 else
-    log info "Skipping thrive-sh-test cells (--skip-thrive-sh-test)"
+    log info "Skipping lifeos-sh-test cells (--skip-lifeos-sh-test)"
 fi
 
 log info "Matrix integration run finished successfully"

@@ -1,11 +1,11 @@
 # Share an Entity
 
 This how-to walks through publishing a workspace entity so someone without a
-Thrive account can view it read-only. The exact screen depends on the entity
+LifeOS account can view it read-only. The exact screen depends on the entity
 type, but the **draft → active → copy link** flow is the same.
 
 For background, see [Publish](../concepts/publish.md). To share with another
-Thrive user (reader / writer access, invites, requests), see [Collaborate on
+LifeOS user (reader / writer access, invites, requests), see [Collaborate on
 an Entity](collaborate-on-an-entity.md) instead.
 
 ## With The Web App
@@ -15,7 +15,7 @@ an Entity](collaborate-on-an-entity.md) instead.
 1. Sign in and open the entity you want to share (for example a [habit](../concepts/habits.md)
    or [person](../concepts/prm/persons.md)).
 2. Click the **globe** icon in the leaf panel toolbar.
-3. In the **Publish** section, click **Publish**. Thrive creates a draft
+3. In the **Publish** section, click **Publish**. LifeOS creates a draft
    publish record.
 4. Click **Move to Active** when you are ready for others to open the link.
 5. Copy the **public URL** and send it to whoever should view the entity.

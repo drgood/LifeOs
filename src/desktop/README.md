@@ -1,3 +1,3 @@
-# Thrive Desktop App
+# LifeOS Desktop App
 
-This is the Thrive Desktop app.
+This is the LifeOS Desktop app.

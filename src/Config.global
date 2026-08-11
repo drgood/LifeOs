@@ -1,5 +1,5 @@
-PUBLIC_NAME=Thrive
-DESCRIPTION="Thrive is a tool for life planning"
+PUBLIC_NAME=LifeOS
+DESCRIPTION="LifeOS is a tool for life planning"
 UNIVERSE=dev
 ENV=local
 INSTANCE=TO-FILL
@@ -12,7 +12,7 @@ HOSTED_GLOBAL_WEBAPI_URL=https://webapi.infra.get-thriving.com
 HOSTED_GLOBAL_API_URL=https://api.get-thriving.com
 HOSTED_GLOBAL_MCP_URL=https://mcp.get-thriving.com
 COMMUNITY_URL=https://discord.gg/Y6PS7ZZ976
-APPS_STORAGE_URL=https://github.com/get-thriving/thrive/releases/download/
+APPS_STORAGE_URL=https://github.com/drgood/LifeOs/releases/download/
 MAC_STORE_URL=https://apps.apple.com/ro/app/bestcat-the-game/id6738962220?mt=12
 APP_STORE_URL=https://apps.apple.com/ro/app/thrive-life-planning/id6739754399
 GOOGLE_PLAY_STORE_URL=https://play.google.com/store/apps/details?id=io.jupiter.app

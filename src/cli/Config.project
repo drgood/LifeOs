@@ -6,4 +6,4 @@ ALEMBIC_INI_PATH=../core/migrations/alembic.sqlite.ini
 ALEMBIC_MIGRATIONS_PATH=../core/migrations/sqlite
 AUTH_TOKEN_SECRET=FAKEFAKE
 RESEND_API_KEY=FAKEFAKE
-RESEND_FROM_EMAIL=Thrive <onboarding@resend.dev>
+RESEND_FROM_EMAIL=LifeOS <onboarding@resend.dev>

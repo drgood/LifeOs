@@ -1,5 +1,5 @@
 # jupiter_webapi_client
-A client library for accessing Thrive is a tool for life planning
+A client library for accessing LifeOS is a tool for life planning
 
 ## Usage
 First, create a client:
