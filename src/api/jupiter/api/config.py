@@ -2,7 +2,7 @@
 
 import os
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import (
     Any,
     Generic,
@@ -112,9 +112,10 @@ class JupiterApiResource(
 
     def _build_final_api_path(self, path: str) -> str:
         """Build the final API path."""
-        base_path = Path(self._service_properties.mount_path)
+        # Use PurePosixPath to ensure forward slashes for URL paths on Windows
+        base_path = PurePosixPath(self._service_properties.mount_path)
         version_segment = f"v{self._global_properties.version.major_version}"
-        api_path = Path(path.lstrip("/"))
+        api_path = PurePosixPath(path.lstrip("/"))
         return str(base_path / version_segment / api_path)
 
 
@@ -203,25 +204,29 @@ class JupiterApiService(
     @property
     def healthz_route(self) -> str:
         """The healthz route of the app."""
-        path = Path(self._service_properties.mount_path) / "healthz"
+        # Use PurePosixPath to ensure forward slashes for URL paths on Windows
+        path = PurePosixPath(self._service_properties.mount_path) / "healthz"
         return str(path)
 
     @property
     def openapi_json_route(self) -> str:
         """The openapi json route of the app."""
-        path = Path(self._service_properties.mount_path) / "openapi.json"
+        # Use PurePosixPath to ensure forward slashes for URL paths on Windows
+        path = PurePosixPath(self._service_properties.mount_path) / "openapi.json"
         return str(path)
 
     @property
     def openapi_docs_route(self) -> str:
         """The openapi docs route of the app."""
-        path = Path(self._service_properties.mount_path) / "docs"
+        # Use PurePosixPath to ensure forward slashes for URL paths on Windows
+        path = PurePosixPath(self._service_properties.mount_path) / "docs"
         return str(path)
 
     @property
     def openapi_redoc_route(self) -> str:
         """The openapi redoc route of the app."""
-        path = Path(self._service_properties.mount_path) / "redoc"
+        # Use PurePosixPath to ensure forward slashes for URL paths on Windows
+        path = PurePosixPath(self._service_properties.mount_path) / "redoc"
         return str(path)
 
     def add_headers_to_response(self, response: Response) -> None:

@@ -41,21 +41,21 @@
 #USAGE   choices "info" "debug" "trace"
 #USAGE }
 
-: "${usage_universe:=}"
+: "${usage_universe:=dev}"
 : "${usage_instance:=}"
-: "${usage_source:=}"
-: "${usage_version:=}"
-: "${usage_run_mode:=}"
+: "${usage_source:=local}"
+: "${usage_version:=latest}"
+: "${usage_run_mode:=pm2}"
 : "${usage_clear_first:=}"
 : "${usage_run_all_crons:=}"
-: "${usage_webapi_storage_engine:=}"
+: "${usage_webapi_storage_engine:=sqlite}"
 : "${usage_webapi_postgres_url:=}"
-: "${usage_telemetry:=}"
-: "${usage_webapi_search:=}"
-: "${usage_crm:=}"
-: "${usage_auth_provider:=}"
-: "${usage_email_verification_strategy:=}"
-: "${usage_webapi_email_sender:=}"
+: "${usage_telemetry:=local}"
+: "${usage_webapi_search:=sql}"
+: "${usage_crm:=noop}"
+: "${usage_auth_provider:=local}"
+: "${usage_email_verification_strategy:=none}"
+: "${usage_webapi_email_sender:=noop}"
 
 set -e -o pipefail
 

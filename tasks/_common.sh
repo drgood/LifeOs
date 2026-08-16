@@ -1,8 +1,11 @@
 #!/bin/bash
 
-source src/Config.global
-source infra/Config.infra
-source secrets/Config.secrets
+# shellcheck disable=SC1090
+source <(tr -d '\r' < src/Config.global)
+# shellcheck disable=SC1090
+source <(tr -d '\r' < infra/Config.infra)
+# shellcheck disable=SC1090
+source <(tr -d '\r' < secrets/Config.secrets)
 
 export LIFEOS_SH_TEST_UNIVERSE=lifeos-sh-test
 export LIFEOS_SH_TEST_DNS_ZONE=lifeos-sh-test
@@ -25,6 +28,42 @@ export DEV_POSTGRES_HOST=127.0.0.1
 export DEV_POSTGRES_USER=jupiter
 export DEV_POSTGRES_PASSWORD=secret
 export DEV_POSTGRES_DB=jupiter
+
+if ! command -v jo >/dev/null 2>&1; then
+    jo() {
+        node -e '
+            const args = process.argv.slice(1);
+            if (args[0] === "-a") {
+                const items = args.slice(1).map(arg => {
+                    try { return JSON.parse(arg); } catch(e) { return arg; }
+                });
+                console.log(JSON.stringify(items));
+            } else {
+                const obj = {};
+                for (const arg of args) {
+                    const eq = arg.indexOf("=");
+                    if (eq !== -1) {
+                        const key = arg.slice(0, eq);
+                        let val = arg.slice(eq + 1);
+                        if (val === "true") val = true;
+                        else if (val === "false") val = false;
+                        else if (!isNaN(val) && val.trim() !== "") val = Number(val);
+                        obj[key] = val;
+                    }
+                }
+                console.log(JSON.stringify(obj));
+            }
+        ' -- "$@"
+    }
+fi
+
+if ! command -v netstat >/dev/null 2>&1; then
+    if command -v netstat.exe >/dev/null 2>&1; then
+        netstat() { netstat.exe "$@"; }
+    else
+        netstat() { return 1; }
+    fi
+fi
 
 export NVM_DIR="$HOME/.nvm"
 # shellcheck disable=SC1091
@@ -692,7 +731,17 @@ _run_dev_jupiter_webapp_with_pm2() {
         log info "Starting only must-run WebAPI crons locally (pass --run-all-crons to start can-skip crons too)"
     fi
 
-    pm2_base_data=$(jo instance="$instance" webapiLogFile="$webapiLogFile" webapiSqliteDbUrl="$webapiSqliteDbUrl" webapiPort="$webapiPort" webapiServerUrl="$webapiServerUrl" webapiPostgresLogFile="$webapiPostgresLogFile" webapiPostgresPort="$webapiPostgresPort" webapiPostgresDb="$webapiPostgresDb" webapiPostgresUser="$webapiPostgresUser" webapiPostgresPassword="$webapiPostgresPassword" webapiPostgresPgdataHostPath="$webapiPostgresPgdataHostPath" webapiPostgresVersion="$POSTGRES_VERSION" webapiStorageEngine="$webapi_storage_engine" jupiterTelemetry="$webapi_telemetry" webapiSearch="$webapi_search" jupiterCrm="$webapi_crm" jupiterAuthProvider="$webapi_auth_provider" jupiterEmailVerificationStrategy="$email_verification_strategy" jupiterEmailSender="$webapi_email_sender" webapiPostgresDbUrl="$webapiPostgresDbUrl" webapiAlembicIniPath="$webapiAlembicIniPath" webapiAlembicMigrationsPath="$webapiAlembicMigrationsPath" webapiSqliteOnly=$webapiSqliteOnly webapiStartLocalPostgresSidecar=$webapiStartLocalPostgresSidecar webapiCronExecutionMode="$WEBAPI_CRON_EXECUTION_MODE_LOCAL" apiLogFile="$apiLogFile" apiPort="$apiPort" apiServerUrl="$apiServerUrl" webuiLogFile="$webuiLogFile" webuiPort="$webuiPort" webuiServerUrl="$webuiServerUrl" publishedLogFile="$publishedLogFile" publishedPort="$publishedPort" publishedServerUrl="$publishedServerUrl" docsLogFile="$docsLogFile" docsPort="$docsPort" docsServerUrl="$docsServerUrl" docsPublicName="$docsPublicName" docsAuthor="$docsAuthor" docsCopyright="$docsCopyright" mcpLogFile="$mcpLogFile" mcpPort="$mcpPort" mcpServerUrl="$mcpServerUrl")
+    local pythonBin
+    local npxScript="npx"
+    local npxRemixDevArgs="remix dev"
+    if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OSTYPE" == "win32" ]]; then
+        pythonBin="$(command -v python).exe"
+        npxScript="cmd.exe"
+        npxRemixDevArgs="/c npx remix dev"
+    else
+        pythonBin=$(command -v python || command -v python3 || echo "python3")
+    fi
+    pm2_base_data=$(jo instance="$instance" pythonBin="$pythonBin" npxScript="$npxScript" npxRemixDevArgs="$npxRemixDevArgs" webapiLogFile="$webapiLogFile" webapiSqliteDbUrl="$webapiSqliteDbUrl" webapiPort="$webapiPort" webapiServerUrl="$webapiServerUrl" webapiPostgresLogFile="$webapiPostgresLogFile" webapiPostgresPort="$webapiPostgresPort" webapiPostgresDb="$webapiPostgresDb" webapiPostgresUser="$webapiPostgresUser" webapiPostgresPassword="$webapiPostgresPassword" webapiPostgresPgdataHostPath="$webapiPostgresPgdataHostPath" webapiPostgresVersion="$POSTGRES_VERSION" webapiStorageEngine="$webapi_storage_engine" jupiterTelemetry="$webapi_telemetry" webapiSearch="$webapi_search" jupiterCrm="$webapi_crm" jupiterAuthProvider="$webapi_auth_provider" jupiterEmailVerificationStrategy="$email_verification_strategy" jupiterEmailSender="$webapi_email_sender" webapiPostgresDbUrl="$webapiPostgresDbUrl" webapiAlembicIniPath="$webapiAlembicIniPath" webapiAlembicMigrationsPath="$webapiAlembicMigrationsPath" webapiSqliteOnly=$webapiSqliteOnly webapiStartLocalPostgresSidecar=$webapiStartLocalPostgresSidecar webapiCronExecutionMode="$WEBAPI_CRON_EXECUTION_MODE_LOCAL" apiLogFile="$apiLogFile" apiPort="$apiPort" apiServerUrl="$apiServerUrl" webuiLogFile="$webuiLogFile" webuiPort="$webuiPort" webuiServerUrl="$webuiServerUrl" publishedLogFile="$publishedLogFile" publishedPort="$publishedPort" publishedServerUrl="$publishedServerUrl" docsLogFile="$docsLogFile" docsPort="$docsPort" docsServerUrl="$docsServerUrl" docsPublicName="$docsPublicName" docsAuthor="$docsAuthor" docsCopyright="$docsCopyright" mcpLogFile="$mcpLogFile" mcpPort="$mcpPort" mcpServerUrl="$mcpServerUrl")
     data=$(jupiter_pm2_render_data_with_cron_apps "$pm2_base_data" "$instance" "$RUN_ROOT" "$run_all_crons")
     if [[ "$in_ci" == "dev" ]]; then
         node tasks/_resources/render-hbs.mjs tasks/_resources/pm2.config.dev.js.hbs "$data" > "$RUN_ROOT/$instance/pm2.config.js"

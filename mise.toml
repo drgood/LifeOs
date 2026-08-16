@@ -2,6 +2,7 @@
 
 [settings]
 python.uv_venv_auto = false
+python.github_attestations = false
 lockfile = true
 
 [tools]
@@ -13,14 +14,18 @@ python = "3.13.0"
 rust = "latest"
 uv = "latest"
 pnpm = "latest"
-postgres = "18.3"
+# postgres is intentionally NOT managed by mise on Windows.
+# The vfox-postgres plugin compiles from source (Unix only).
+# Install PostgreSQL 18 via: winget install -e --id PostgreSQL.PostgreSQL.18
+# For local dev, WEBAPI_STORAGE_ENGINE=sqlite (see src/Config.global) so postgres is not required.
 terraform = "latest"
 ruby = "3.2.10"
 java = "openjdk-17"
 
 [env]
 UV_PROJECT_ENVIRONMENT = "{{ config_root }}/.build-cache/venv"
-RUBY_CONFIGURE_OPTS = "--with-libyaml-dir=/opt/homebrew/opt/libyaml --with-openssl-dir=/opt/homebrew/opt/openssl@3"
+# RUBY_CONFIGURE_OPTS is macOS/Homebrew-only; omit on Windows to avoid missing path errors.
+# RUBY_CONFIGURE_OPTS = "--with-libyaml-dir=/opt/homebrew/opt/libyaml --with-openssl-dir=/opt/homebrew/opt/openssl@3"
 # mise-postgres: skip ICU (no pkg-config/icu4c needed); fine for local dev.
 POSTGRES_EXTRA_CONFIGURE_OPTIONS = "--without-icu"
 _.python.venv = { path = ".build-cache/venv", create = true }
