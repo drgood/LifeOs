@@ -9,8 +9,8 @@ name: Develop
       - 'bugfix/**'
 
 jobs:
-  linter:
-    name: Linter
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
 
     steps:
@@ -25,5 +25,26 @@ jobs:
         run: mise run --jobs=1 install
       - name: Prepare for development
         run: mise run --jobs=1 prepare
-      - name: Check scripts
-        run: mise run check
+      - name: Lint task definitions
+        run: mise run lint:tasks
+      - name: Lint packages
+        run: mise run lint:lint
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+        with:
+          version: 2025.9.19
+          install: true
+          cache: true
+          experimental: true
+      - name: Install dependencies
+        run: mise run --jobs=1 install
+      - name: Prepare for development
+        run: mise run --jobs=1 prepare
+      - name: Run unit tests
+        run: mise run test:unit
