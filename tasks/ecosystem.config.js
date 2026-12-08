@@ -9,6 +9,7 @@ module.exports = {
       name: "dev:webapi:srv",
       cwd: "src/webapi/srv",
       interpreter: "none",
+      windowsHide: true,
       script:
         "C:\\\\Users\\\\sungs\\\\Workstation\\\\LifeOs\\\\.build-cache\\\\venv\\\\Scripts\\\\python.exe",
       args: "-m watchfiles jupiter.webapi.jupiter.sync_main . ../../core ../../alib/py/framework",
@@ -40,6 +41,7 @@ module.exports = {
       name: "dev:webapi:gen-do-all",
       cwd: "src/webapi/gen-do-all",
       interpreter: "none",
+      windowsHide: true,
       script:
         "C:\\\\Users\\\\sungs\\\\Workstation\\\\LifeOs\\\\.build-cache\\\\venv\\\\Scripts\\\\python.exe",
       args: "-m jupiter_webapi_gen_do_all.jupiter",
@@ -68,6 +70,7 @@ module.exports = {
       name: "dev:api",
       cwd: "src/api",
       interpreter: "none",
+      windowsHide: true,
       script:
         "C:\\\\Users\\\\sungs\\\\Workstation\\\\LifeOs\\\\.build-cache\\\\venv\\\\Scripts\\\\python.exe",
       args: "-m watchfiles jupiter.api.jupiter.sync_main . ../alib/py/framework",
@@ -90,6 +93,7 @@ module.exports = {
       name: "dev:mcp",
       cwd: "src/mcp",
       interpreter: "none",
+      windowsHide: true,
       script:
         "C:\\\\Users\\\\sungs\\\\Workstation\\\\LifeOs\\\\.build-cache\\\\venv\\\\Scripts\\\\python.exe",
       args: "-m watchfiles jupiter.mcp.jupiter.sync_main . ../alib/py/framework",
@@ -112,6 +116,7 @@ module.exports = {
       name: "dev:webui",
       cwd: "src/webui",
       interpreter: "none",
+      windowsHide: true,
       script: "cmd.exe",
       args: "/c npx remix dev",
       log_file: "../../.build-cache/run/dev/webui.log",
