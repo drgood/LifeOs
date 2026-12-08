@@ -148,3 +148,21 @@ src/mobile/ios/capacitor-cordova-ios-plugins
 # Generated Config files
 src/mobile/ios/App/App/capacitor.config.json
 src/mobile/ios/App/App/config.xml
+
+# --- LifeOS local (not part of the app) ---
+# Personal Obsidian vaults and templates
+/goodassis/
+/homepage-dashboard/
+/para-starter-vault/
+/*.zip
+# Local tool state
+/.pnpm-store/
+/.kilo/plans/
+# Test run outputs (itests/ ones stay tracked upstream)
+/output.json
+/pytest_html_report.html
+src/*/output.json
+src/*/pytest_html_report.html
+/archive/
+itests/archive/
+src/mcp/archive/
