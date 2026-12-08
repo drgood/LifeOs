@@ -56,6 +56,8 @@ import {
 } from "@jupiter/core/infra/component/section-actions";
 import { StandardDivider } from "@jupiter/core/infra/component/standard-divider";
 import { PeriodTag } from "@jupiter/core/common/component/period-tag";
+import { SlimChip } from "@jupiter/core/infra/component/chips";
+import { describeTimeBlock } from "@jupiter/core/habits/time-block";
 import { AspectTag } from "@jupiter/core/life_plan/sub/aspects/component/tag";
 import {
   computeAspectHierarchicalNameFromRoot,
@@ -713,6 +715,12 @@ function HabitRow(props: HabitRowProps) {
           entry.goal && <GoalTag goal={entry.goal as Goal} />}
         {habit.suspended && <span className="tag">Suspended</span>}
         {props.showPeriodTag && <PeriodTag period={habit.gen_params.period} />}
+        {habit.time_block && (
+          <SlimChip
+            label={`⏰ ${describeTimeBlock(habit.time_block)}`}
+            color="secondary"
+          />
+        )}
         {habit.gen_params.eisen && <EisenTag eisen={habit.gen_params.eisen} />}
         {habit.gen_params.difficulty && (
           <DifficultyTag difficulty={habit.gen_params.difficulty} />

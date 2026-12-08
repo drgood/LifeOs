@@ -26,6 +26,7 @@ from jupiter.core.habits.repeats_strategy import (
     HabitRepeatsStrategy,
 )
 from jupiter.core.habits.root import Habit
+from jupiter.core.habits.time_block import HabitTimeBlock
 from jupiter.core.life_plan.root import LifePlan
 from jupiter.core.life_plan.sub.aspects.root import Aspect, AspectRepository
 from jupiter.core.life_plan.sub.chapters.root import Chapter
@@ -65,6 +66,7 @@ class HabitCreateArgs(JupiterCreateCrownEntityArgs):
     skip_rule: RecurringTaskSkipRule | None
     repeats_strategy: HabitRepeatsStrategy | None
     repeats_in_period_count: int | None
+    time_block: HabitTimeBlock | None = None
 
 
 @use_case_result
@@ -153,6 +155,7 @@ class HabitCreateUseCase(
             suspended=False,
             repeats_strategy=args.repeats_strategy,
             repeats_in_period_count=args.repeats_in_period_count,
+            time_block=args.time_block,
         )
         new_habit = await self.create_entity(
             context.domain_context,

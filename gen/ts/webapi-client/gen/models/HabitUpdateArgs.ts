@@ -7,6 +7,7 @@ import type { Eisen } from './Eisen';
 import type { EntityId } from './EntityId';
 import type { HabitName } from './HabitName';
 import type { HabitRepeatsStrategy } from './HabitRepeatsStrategy';
+import type { HabitTimeBlock } from './HabitTimeBlock';
 import type { RecurringTaskDueAtDay } from './RecurringTaskDueAtDay';
 import type { RecurringTaskDueAtMonth } from './RecurringTaskDueAtMonth';
 import type { RecurringTaskPeriod } from './RecurringTaskPeriod';
@@ -75,6 +76,10 @@ export type HabitUpdateArgs = {
     repeats_in_period_count: {
         should_change: boolean;
         value?: (number | null);
+    };
+    time_block: {
+        should_change: boolean;
+        value?: (HabitTimeBlock | null);
     };
 };
 

@@ -22,6 +22,8 @@ import { z } from "zod";
 import { CheckboxAsString, parseForm } from "zodix";
 import { isWorkspaceFeatureAvailable } from "@jupiter/core/workspaces/root";
 import { HabitRepeatStrategySelect } from "@jupiter/core/habits/component/repeat-strategy-select";
+import { HabitTimeBlockEditor } from "@jupiter/core/habits/component/time-block-editor";
+import { timeBlockFromForm } from "@jupiter/core/habits/time-block";
 import { makeLeafErrorBoundary } from "@jupiter/core/infra/component/error-boundary";
 import { FieldError, GlobalError } from "@jupiter/core/infra/component/errors";
 import { LeafPanel } from "@jupiter/core/infra/component/layout/leaf-panel";
@@ -68,6 +70,10 @@ const CreateFormSchema = z.object({
     .or(z.literal("none"))
     .optional(),
   repeatsInPeriodCount: z.string().optional(),
+  timeBlockEnabled: z.string().optional(),
+  timeBlockStart: z.string().optional(),
+  timeBlockDuration: z.string().optional(),
+  timeBlockDays: z.string().optional(),
 });
 
 export const handle = {
@@ -131,6 +137,10 @@ export async function action({ request }: ActionFunctionArgs) {
       repeats_in_period_count: form.repeatsInPeriodCount
         ? parseInt(form.repeatsInPeriodCount)
         : undefined,
+      time_block:
+        form.period === RecurringTaskPeriod.DAILY
+          ? timeBlockFromForm(form)
+          : undefined,
     });
 
     return redirect(`/app/workspace/habits/${result.new_habit.ref_id}`);
@@ -256,6 +266,14 @@ export default function NewHabit() {
           skipRule={null}
           actionData={actionData}
         />
+
+        {selectedPeriod === RecurringTaskPeriod.DAILY && (
+          <HabitTimeBlockEditor
+            inputsEnabled={inputsEnabled}
+            defaultValue={null}
+            actionData={actionData}
+          />
+        )}
 
         {selectedPeriod !== RecurringTaskPeriod.DAILY && (
           <Stack direction="row" spacing={2}>

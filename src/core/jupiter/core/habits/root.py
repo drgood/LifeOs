@@ -14,6 +14,7 @@ from jupiter.core.habits.repeats_strategy import (
     HabitRepeatsStrategy,
 )
 from jupiter.core.habits.streak_mark import HabitStreakMark
+from jupiter.core.habits.time_block import HabitTimeBlock
 from jupiter.core.named_entity_tag import NamedEntityTag
 from jupiter.framework.base.entity_id import EntityId
 from jupiter.framework.context import DomainContext
@@ -47,6 +48,7 @@ class Habit(LeafEntity):
     suspended: bool
     repeats_strategy: HabitRepeatsStrategy | None
     repeats_in_period_count: int | None
+    time_block: HabitTimeBlock | None
 
     inbox_tasks = OwnsMany(
         InboxTask,
@@ -80,8 +82,10 @@ class Habit(LeafEntity):
         suspended: bool,
         repeats_strategy: HabitRepeatsStrategy | None,
         repeats_in_period_count: int | None,
+        time_block: HabitTimeBlock | None = None,
     ) -> "Habit":
         """Create a habit."""
+        Habit._check_time_block(gen_params, time_block)
         if repeats_in_period_count is not None:
             if gen_params.period == RecurringTaskPeriod.DAILY:
                 raise InputValidationError("Repeats for daily habits are not allowed")
@@ -110,7 +114,17 @@ class Habit(LeafEntity):
             suspended=suspended,
             repeats_strategy=repeats_strategy,
             repeats_in_period_count=repeats_in_period_count,
+            time_block=time_block,
         )
+
+    @staticmethod
+    def _check_time_block(
+        gen_params: RecurringTaskGenParams, time_block: HabitTimeBlock | None
+    ) -> None:
+        if time_block is not None and gen_params.period != RecurringTaskPeriod.DAILY:
+            raise InputValidationError(
+                "Time blocks are only supported for daily habits for now"
+            )
 
     @update_entity_action
     def update(
@@ -124,12 +138,16 @@ class Habit(LeafEntity):
         gen_params: UpdateAction[RecurringTaskGenParams],
         repeats_in_period_count: UpdateAction[int | None],
         repeats_strategy: UpdateAction[HabitRepeatsStrategy | None],
+        time_block: UpdateAction[HabitTimeBlock | None] = UpdateAction.do_nothing(),
     ) -> "Habit":
         """Update the habit."""
         if gen_params.should_change:
             the_gen_params = gen_params.just_the_value
         else:
             the_gen_params = self.gen_params
+
+        the_time_block = time_block.or_else(self.time_block)
+        Habit._check_time_block(the_gen_params, the_time_block)
 
         if (
             repeats_in_period_count.should_change
@@ -177,6 +195,7 @@ class Habit(LeafEntity):
             repeats_in_period_count=repeats_in_period_count.or_else(
                 self.repeats_in_period_count,
             ),
+            time_block=the_time_block,
         )
 
     @update_entity_action

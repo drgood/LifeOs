@@ -41,6 +41,9 @@ from jupiter.core.gen.log import GenLog
 from jupiter.core.gen.log_entry import GenLogEntry
 from jupiter.core.habits.collection import HabitCollection
 from jupiter.core.habits.root import Habit
+from jupiter.core.habits.service.time_block_sync import (
+    HabitTimeBlockSyncService,
+)
 from jupiter.core.habits.service.streak_recorder import (
     HabitStreakRecorderService,
 )
@@ -302,9 +305,7 @@ class GenService:
                             )
                         )
 
-                        async with (
-                            self._domain_storage_engine.get_unit_of_work() as uow
-                        ):
+                        async with self._domain_storage_engine.get_unit_of_work() as uow:
                             await uow.get_for(InboxTask).save(found_inbox_task)
                         gen_log_entry = gen_log_entry.add_entity_updated(
                             ctx,
@@ -444,6 +445,17 @@ class GenService:
                         gen_even_if_not_modified=gen_even_if_not_modified,
                         gen_log_entry=gen_log_entry,
                     )
+
+                    # Keep the calendar filled ahead for habits with a default time.
+                    if habit.time_block is not None and not habit.suspended:
+                        async with self._domain_storage_engine.get_unit_of_work() as uow:
+                            await HabitTimeBlockSyncService().sync(
+                                ctx=ctx,
+                                uow=uow,
+                                habit=habit,
+                                today=today,
+                                previous_time_block=habit.time_block,
+                            )
 
         if (
             workspace.is_feature_available(WorkspaceFeature.CHORES)

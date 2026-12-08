@@ -9,6 +9,9 @@ from jupiter.core.crown_entity_support import (
 )
 from jupiter.core.features import WorkspaceFeature
 from jupiter.core.habits.root import Habit
+from jupiter.core.habits.service.time_block_sync import (
+    HabitTimeBlockSyncService,
+)
 from jupiter.framework.base.entity_id import EntityId
 from jupiter.framework.progress_reporter.reporter import ProgressReporter
 from jupiter.framework.storage.repository import DomainUnitOfWork
@@ -40,4 +43,11 @@ class HabitSuspendUseCase(JupiterUpdateCrownEntityUseCase[HabitSuspendArgs, None
         habit = await self.load_entity(uow, context.user.ref_id, Habit, args.ref_id)
         habit = habit.suspend(context.domain_context)
         await uow.get_for(Habit).save(habit)
+        await HabitTimeBlockSyncService().sync(
+            ctx=context.domain_context,
+            uow=uow,
+            habit=habit,
+            today=self._time_provider.get_current_date(),
+            previous_time_block=habit.time_block,
+        )
         await progress_reporter.mark_updated(habit)

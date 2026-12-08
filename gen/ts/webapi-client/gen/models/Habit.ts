@@ -5,6 +5,7 @@
 import type { EntityId } from './EntityId';
 import type { HabitName } from './HabitName';
 import type { HabitRepeatsStrategy } from './HabitRepeatsStrategy';
+import type { HabitTimeBlock } from './HabitTimeBlock';
 import type { RecurringTaskGenParams } from './RecurringTaskGenParams';
 import type { Timestamp } from './Timestamp';
 /**
@@ -28,5 +29,6 @@ export type Habit = {
     suspended: boolean;
     repeats_strategy?: (HabitRepeatsStrategy | null);
     repeats_in_period_count?: (number | null);
+    time_block?: (HabitTimeBlock | null);
 };
 

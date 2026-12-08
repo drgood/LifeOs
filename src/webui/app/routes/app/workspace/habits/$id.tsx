@@ -46,6 +46,8 @@ import {
 import { EntityNoteEditor } from "@jupiter/core/infra/component/entity-note-editor";
 import { HabitRepeatStrategySelect } from "@jupiter/core/habits/component/repeat-strategy-select";
 import { HabitStreakCalendar } from "@jupiter/core/habits/component/streak-calendar";
+import { HabitTimeBlockEditor } from "@jupiter/core/habits/component/time-block-editor";
+import { timeBlockFromForm } from "@jupiter/core/habits/time-block";
 import { InboxTaskStack } from "@jupiter/core/common/sub/inbox_tasks/component/stack";
 import { makeLeafErrorBoundary } from "@jupiter/core/infra/component/error-boundary";
 import { FieldError, GlobalError } from "@jupiter/core/infra/component/errors";
@@ -113,6 +115,10 @@ const UpdateFormSchema = z.discriminatedUnion("intent", [
       .or(z.literal("none"))
       .optional(),
     repeatsInPeriodCount: z.string().optional(),
+    timeBlockEnabled: z.string().optional(),
+    timeBlockStart: z.string().optional(),
+    timeBlockDuration: z.string().optional(),
+    timeBlockDays: z.string().optional(),
   }),
   z.object({
     intent: z.literal("regen"),
@@ -321,6 +327,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
             value: form.repeatsInPeriodCount
               ? parseInt(form.repeatsInPeriodCount)
               : undefined,
+          },
+          time_block: {
+            should_change: true,
+            // Time blocks are only for daily habits; switching away clears it.
+            value:
+              form.period === RecurringTaskPeriod.DAILY
+                ? timeBlockFromForm(form)
+                : null,
           },
         });
 
@@ -675,6 +689,14 @@ export default function Habit() {
           skipRule={loaderData.habit.gen_params.skip_rule}
           actionData={actionData}
         />
+
+        {selectedPeriod === RecurringTaskPeriod.DAILY && (
+          <HabitTimeBlockEditor
+            inputsEnabled={inputsEnabled}
+            defaultValue={loaderData.habit.time_block ?? null}
+            actionData={actionData}
+          />
+        )}
 
         {selectedPeriod !== RecurringTaskPeriod.DAILY && (
           <Stack direction="row" spacing={2}>

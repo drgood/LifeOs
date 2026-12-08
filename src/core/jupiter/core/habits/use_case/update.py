@@ -33,6 +33,10 @@ from jupiter.core.habits.repeats_strategy import (
     HabitRepeatsStrategy,
 )
 from jupiter.core.habits.root import Habit
+from jupiter.core.habits.service.time_block_sync import (
+    HabitTimeBlockSyncService,
+)
+from jupiter.core.habits.time_block import HabitTimeBlock
 from jupiter.core.habits.service.streak_recorder import (
     HabitStreakRecorderService,
 )
@@ -76,6 +80,7 @@ class HabitUpdateArgs(JupiterUpdateCrownEntityArgs):
     skip_rule: UpdateAction[RecurringTaskSkipRule | None]
     repeats_strategy: UpdateAction[HabitRepeatsStrategy | None]
     repeats_in_period_count: UpdateAction[int | None]
+    time_block: UpdateAction[HabitTimeBlock | None] = UpdateAction.do_nothing()
 
 
 @mutation_use_case(WorkspaceFeature.HABITS)
@@ -94,6 +99,7 @@ class HabitUpdateUseCase(JupiterUpdateCrownEntityUseCase[HabitUpdateArgs, None])
 
         habit = await self.load_entity(uow, context.user.ref_id, Habit, args.ref_id)
         initial_period = habit.gen_params.period
+        initial_time_block = habit.time_block
 
         if not workspace.is_feature_available(WorkspaceFeature.LIFE_PLAN):
             if (
@@ -209,10 +215,20 @@ class HabitUpdateUseCase(JupiterUpdateCrownEntityUseCase[HabitUpdateArgs, None])
             gen_params=habit_gen_params,
             repeats_strategy=args.repeats_strategy,
             repeats_in_period_count=args.repeats_in_period_count,
+            time_block=args.time_block,
         )
 
         await uow.get_for(Habit).save(habit)
         await progress_reporter.mark_updated(habit)
+
+        if args.time_block.should_change and habit.time_block != initial_time_block:
+            await HabitTimeBlockSyncService().sync(
+                ctx=context.domain_context,
+                uow=uow,
+                habit=habit,
+                today=self._time_provider.get_current_date(),
+                previous_time_block=initial_time_block,
+            )
 
         if habit.gen_params.period != initial_period:
             habit_streak_recorder_service = HabitStreakRecorderService()

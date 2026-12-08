@@ -320,6 +320,7 @@ export { HabitRepeatsStrategy } from './models/HabitRepeatsStrategy';
 export type { HabitStreakMark } from './models/HabitStreakMark';
 export type { HabitSummary } from './models/HabitSummary';
 export type { HabitSuspendArgs } from './models/HabitSuspendArgs';
+export type { HabitTimeBlock } from './models/HabitTimeBlock';
 export type { HabitUnsuspendArgs } from './models/HabitUnsuspendArgs';
 export type { HabitUpdateArgs } from './models/HabitUpdateArgs';
 export { HeadingBlock } from './models/HeadingBlock';
