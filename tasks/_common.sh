@@ -738,6 +738,11 @@ _run_dev_jupiter_webapp_with_pm2() {
         pythonBin="$(command -v python).exe"
         npxScript="cmd.exe"
         npxRemixDevArgs="/c npx remix dev"
+    elif grep -qi microsoft /proc/version 2>/dev/null || grep -qi wsl /proc/version 2>/dev/null; then
+        # Running in WSL - use Windows Node.js via cmd.exe to avoid platform mismatch
+        pythonBin="/mnt/c/Users/sungs/AppData/Local/mise/installs/python/3.13.0/python.exe"
+        npxScript="cmd.exe"
+        npxRemixDevArgs="/c npx remix dev"
     else
         pythonBin=$(command -v python || command -v python3 || echo "python3")
     fi

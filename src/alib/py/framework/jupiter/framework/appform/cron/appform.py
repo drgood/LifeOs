@@ -299,9 +299,13 @@ class Cron(
                         background_tasks.add(task)
                         task.add_done_callback(background_tasks.discard)
 
-                loop.add_signal_handler(signal.SIGUSR1, _run_job_on_sigusr1)
+                # SIGUSR1 ("run now") is POSIX-only; Windows has no such signal.
+                sigusr1 = getattr(signal, "SIGUSR1", None)
+                if sigusr1 is not None:
+                    loop.add_signal_handler(sigusr1, _run_job_on_sigusr1)
                 try:
                     await asyncio.Event().wait()
                 finally:
-                    loop.remove_signal_handler(signal.SIGUSR1)
+                    if sigusr1 is not None:
+                        loop.remove_signal_handler(sigusr1)
                     scheduler.shutdown(wait=False)

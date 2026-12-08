@@ -64,4 +64,6 @@ export function useBigScreen(): boolean {
     default:
       return true;
   }
+
+  return false;
 }
