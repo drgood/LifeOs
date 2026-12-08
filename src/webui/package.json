@@ -57,16 +57,24 @@
     "zodix": "^0.4.4",
     "zustand": "^5.0.3"
   },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
   "devDependencies": {
     "@remix-run/dev": "^2.16.3",
     "@remix-run/v1-route-convention": "^0.1.4",
     "@rollup/rollup-linux-x64-gnu": "^4.62.4",
     "@rollup/rollup-win32-x64-msvc": "^4.62.4",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
     "@types/js-cookie": "^3.0.6",
     "@types/luxon": "^3.4.2",
     "@types/react": "^18.0.25",
     "@types/react-dom": "^18.0.8",
-    "vite": "^6.4.1"
+    "jsdom": "^31.0.0",
+    "vite": "^6.4.1",
+    "vitest": "^5.1.0"
   },
   "engines": {
     "node": ">=14"
