@@ -164,7 +164,7 @@ domain/
 
 ### Common Pitfalls
 1. **Generated client must compile** — `mise run prepare` handles this
-2. **TypeScript error** in `src/core/jupiter/core/infra/component/use-big-screen.ts` — known issue, Remix dev server still works
+2. **TypeScript error** in `src/core/jupiter/core/infra/component/use-big-screen.ts` — fixed (returns on all code paths); `npx tsc` should be clean
 3. **secrets/Config.secrets** must exist before running services
 4. **ADR compliance** — don't contradict accepted ADRs without updating/superseding
 
