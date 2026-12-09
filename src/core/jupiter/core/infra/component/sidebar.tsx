@@ -514,10 +514,10 @@ const StyledMotionDrawer = styled(motion.div)<StyledMotionDrawerProps>(
     z-index: ${theme.zIndex.drawer};
     padding-top: env(safe-area-inset-top);
     height: 100%;
-    overflow-x: auto;
-    overflow-y: scroll;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-color: ${theme.palette.background.paper};
-    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    border-right: 1px solid ${theme.palette.divider};
 
     &::-webkit-scrollbar {
       display: none;

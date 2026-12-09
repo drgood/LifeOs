@@ -2,8 +2,8 @@ import {
   Card,
   CardActions,
   CardContent,
-  Chip,
   Stack,
+  Typography,
   styled,
 } from "@mui/material";
 import { Form } from "@remix-run/react";
@@ -30,28 +30,33 @@ export function SectionCard(props: PropsWithChildren<SectionCardProps>) {
       <Form method={props.method ?? "post"}>
         <SectionHeader>
           <SectionHeaderContent>
-            <SectionTitle label={props.title} />
+            <SectionTitle variant="subtitle1">{props.title}</SectionTitle>
           </SectionHeaderContent>
           {actionsPosition === ActionsPosition.ABOVE && props.actions}
         </SectionHeader>
-        <CardContent>
+        <CardContent sx={{ pt: 2 }}>
           <Stack spacing={2}>{props.children}</Stack>
         </CardContent>
         {actionsPosition === ActionsPosition.BELOW && (
-          <CardActions>{props.actions}</CardActions>
+          <CardActions sx={{ px: 2, pb: 2, pt: 0 }}>
+            {props.actions}
+          </CardActions>
         )}
       </Form>
     </StyledCard>
   );
 }
 
-const SectionHeader = styled("div")(() => ({
+const SectionHeader = styled("div")(({ theme }) => ({
   display: "flex",
   flexWrap: "nowrap",
   justifyContent: "space-between",
   alignItems: "center",
-  height: "3rem",
+  minHeight: "3.25rem",
+  padding: "0.5rem 1rem",
   width: "100%",
+  borderBottom: `1px solid ${theme.palette.divider}`,
+  gap: "0.75rem",
 }));
 
 const StyledCard = styled(Card)(() => ({
@@ -66,20 +71,11 @@ const SectionHeaderContent = styled("div")(() => ({
   flexWrap: "nowrap",
   justifyContent: "space-between",
   alignItems: "center",
-  height: "3rem",
 }));
 
-const SectionTitle = styled(Chip)(() => ({
-  position: "relative",
-  top: "-0.05rem",
-  fontSize: "1.5rem",
-  fontVariant: "small-caps",
-  height: "100%",
-  left: "-0.05rem",
-  paddingTop: "0.05rem",
-  paddingBottom: "0.05rem",
-  paddingRight: "2rem",
-  paddingLeft: "0.5rem",
-  borderRadius: "0px",
-  borderBottomRightRadius: "4px",
+const SectionTitle = styled(Typography)(({ theme }) => ({
+  fontSize: "1rem",
+  fontWeight: 600,
+  letterSpacing: "-0.01em",
+  color: theme.palette.text.primary,
 }));

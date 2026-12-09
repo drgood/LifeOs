@@ -319,17 +319,20 @@ export function TrunkPanel(props: PropsWithChildren<TrunkPanelProps>) {
 }
 
 const TrunkPanelFrame = styled(motion.div)(({ theme }) => ({
-  backgroundColor: theme.palette.background.paper,
-  width: "100vw",
+  backgroundColor: theme.palette.background.default,
+  width: "100%",
+  overflowX: "hidden",
 }));
 
 const TrunkPanelControls = styled("div")(
   ({ theme }) => `
       margin-bottom: 1rem;
-      height: 3rem;
+      height: 3.25rem;
       background-color: ${theme.palette.background.paper};
       border-radius: 0px;
-      box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid ${theme.palette.divider};
+      display: flex;
+      align-items: center;
       `,
 );
 
@@ -340,11 +343,15 @@ interface TrunkPanelControlsInnerProps {
 const TrunkPanelControlsInner = styled(Box)<TrunkPanelControlsInnerProps>(
   ({ theme, isbigscreen }) => ({
     width:
-      isbigscreen === "true" ? `${theme.breakpoints.values.lg}px` : "100vw",
+      isbigscreen === "true"
+        ? `min(${theme.breakpoints.values.lg}px, 100%)`
+        : "100%",
+    paddingLeft: isbigscreen === "true" ? "1rem" : "0.5rem",
+    paddingRight: isbigscreen === "true" ? "1rem" : "0.5rem",
     margin: "auto",
     display: "flex",
     alignItems: "center",
-    gap: isbigscreen === "true" ? "1rem" : "0.2rem",
+    gap: isbigscreen === "true" ? "0.75rem" : "0.25rem",
   }),
 );
 
@@ -359,38 +366,39 @@ const TrunkPanelContent = styled("div")<TrunkPanelContentProps>(
     paddingTop:
       hasbranch === "false"
         ? isbigscreen === "true"
-          ? "0.5rem"
-          : "0px"
+          ? "0.75rem"
+          : "0.25rem"
         : "0px",
     paddingBottom:
       hasbranch === "false"
         ? isbigscreen === "true"
-          ? "0.5rem"
-          : "0px"
+          ? "1.5rem"
+          : "0.5rem"
         : "0px",
     paddingLeft:
       hasbranch === "false"
         ? isbigscreen === "true"
-          ? `calc((100vw - ${theme.breakpoints.values.lg}px) / 2)`
-          : "0.25rem"
+          ? `max(1rem, calc((100% - ${theme.breakpoints.values.lg}px) / 2))`
+          : "0.5rem"
         : "0px",
     paddingRight:
       hasbranch === "false"
         ? isbigscreen === "true"
-          ? `calc((100vw - ${theme.breakpoints.values.lg}px) / 2)`
-          : "0.25rem"
+          ? `max(1rem, calc((100% - ${theme.breakpoints.values.lg}px) / 2))`
+          : "0.5rem"
         : "0px",
     height: `calc(var(--vh, 1vh) * 100 - env(safe-area-inset-top) - ${
       isbigscreen === "true" ? "4rem" : "3.5rem"
     } - ${
       hasbranch === "false"
         ? isbigscreen === "true"
-          ? "4rem"
+          ? "4.25rem"
           : hasleaf === "false"
-            ? "4rem"
+            ? "4.25rem"
             : "0px"
         : "0px"
     })`,
-    overflowY: "scroll",
+    overflowY: "auto",
+    overflowX: "hidden",
   }),
 );

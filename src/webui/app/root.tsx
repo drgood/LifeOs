@@ -12,7 +12,6 @@ import {
 } from "@remix-run/react";
 import { SnackbarProvider } from "notistack";
 import { StrictMode, useEffect, useMemo, useState } from "react";
-import { EnvBanner } from "@jupiter/core/infra/component/env-banner";
 import { serverToClientGlobalProperties } from "@jupiter/core/config-client";
 import { GLOBAL_PROPERTIES } from "@jupiter/core/config-server";
 import { getPublicName } from "#/core/utils";
@@ -24,38 +23,131 @@ function buildTheme(useNightMode: boolean) {
     palette: {
       mode: useNightMode ? "dark" : "light",
       primary: {
-        main: "#3F51B5",
-        light: "#7986CB",
-        dark: "#303F9F",
+        main: useNightMode ? "#60A5FA" : "#2563EB",
+        light: useNightMode ? "#93C5FD" : "#3B82F6",
+        dark: useNightMode ? "#3B82F6" : "#1D4ED8",
       },
       secondary: {
-        main: "#FF4081",
-        light: "#FF79B0",
-        dark: "#C60055",
+        main: useNightMode ? "#2DD4BF" : "#0D9488",
+        light: useNightMode ? "#5EEAD4" : "#14B8A6",
+        dark: useNightMode ? "#14B8A6" : "#0F766E",
       },
-      ...(!useNightMode && {
-        divider: "#E0E0E0",
-        text: {
-          primary: "#212121",
-          secondary: "#757575",
-          disabled: "#BDBDBD",
-        },
-      }),
+      background: useNightMode
+        ? {
+            default: "#0B1120",
+            paper: "#111827",
+          }
+        : {
+            default: "#F8FAFC",
+            paper: "#FFFFFF",
+          },
+      divider: useNightMode ? "rgba(148, 163, 184, 0.16)" : "#E2E8F0",
+      text: useNightMode
+        ? {
+            primary: "#F1F5F9",
+            secondary: "#94A3B8",
+            disabled: "#475569",
+          }
+        : {
+            primary: "#0F172A",
+            secondary: "#475569",
+            disabled: "#94A3B8",
+          },
+    },
+    shape: {
+      borderRadius: 10,
     },
     typography: {
-      fontFamily: '"Helvetica", "Arial", sans-serif',
+      fontFamily:
+        '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      h5: { fontWeight: 600, letterSpacing: "-0.01em" },
+      h6: { fontWeight: 600, letterSpacing: "-0.01em" },
+      subtitle1: { fontWeight: 600 },
+      button: {
+        textTransform: "none",
+        fontWeight: 500,
+      },
     },
-    ...(useNightMode && {
-      components: {
-        MuiCard: {
-          styleOverrides: {
-            root: {
-              border: "1px solid rgba(255, 255, 255, 0.12)",
-            },
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          html: {
+            overflowX: "hidden",
+          },
+          body: {
+            overflowX: "hidden",
+            WebkitFontSmoothing: "antialiased",
+            MozOsxFontSmoothing: "grayscale",
           },
         },
       },
-    }),
+      MuiAppBar: {
+        defaultProps: {
+          elevation: 0,
+        },
+        styleOverrides: {
+          root: {
+            backgroundColor: useNightMode ? "#0F172A" : "#0F172A",
+            color: "#F8FAFC",
+            borderBottom: useNightMode
+              ? "1px solid rgba(148, 163, 184, 0.16)"
+              : "1px solid rgba(15, 23, 42, 0.12)",
+          },
+        },
+      },
+      MuiCard: {
+        defaultProps: {
+          elevation: 0,
+        },
+        styleOverrides: {
+          root: {
+            border: useNightMode
+              ? "1px solid rgba(148, 163, 184, 0.16)"
+              : "1px solid #E2E8F0",
+            boxShadow: useNightMode
+              ? "none"
+              : "0 1px 2px rgba(15, 23, 42, 0.04)",
+          },
+        },
+      },
+      MuiButton: {
+        defaultProps: {
+          disableElevation: true,
+        },
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            paddingLeft: 14,
+            paddingRight: 14,
+          },
+        },
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+          },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: {
+            borderRadius: 6,
+            fontWeight: 500,
+          },
+        },
+      },
+      MuiListItemButton: {
+        styleOverrides: {
+          root: {
+            borderRadius: 8,
+            marginLeft: 8,
+            marginRight: 8,
+            marginBottom: 2,
+          },
+        },
+      },
+    },
   });
 }
 
@@ -128,7 +220,6 @@ export default function Root() {
           <ThemeProvider theme={theme}>
             <SnackbarProvider>
               <CssBaseline />
-              <EnvBanner env={loaderData.globalProperties.env} />
               <Outlet />
             </SnackbarProvider>
           </ThemeProvider>

@@ -9,11 +9,14 @@ export function LifecyclePanel(props: PropsWithChildren) {
     <Box
       sx={{
         paddingTop: "4rem",
-        width: isBigScreen ? "600px" : "100%",
+        width: "100%",
+        maxWidth: "480px",
+        marginLeft: "auto",
+        marginRight: "auto",
         height: `calc(var(--vh, 1vh) * 100 - env(safe-area-inset-top) - ${
           isBigScreen ? "4rem" : "3.5rem"
         })`,
-        overflowY: "scroll",
+        overflowY: "auto",
         paddingLeft: "1rem",
         paddingRight: "1rem",
         alignSelf: "center",

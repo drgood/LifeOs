@@ -152,29 +152,51 @@ interface ViewAsCalendarDateHeaderProps {
 export function ViewAsCalendarDateHeader(props: ViewAsCalendarDateHeaderProps) {
   const theme = useTheme();
   const theDate = DateTime.fromISO(`${props.date}T00:00:00`);
+  const isToday = props.date === props.today;
   return (
     <Box
       sx={{
         minWidth: "7rem",
         flexGrow: "1",
         textAlign: "center",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        py: 0.5,
       }}
     >
-      <Box
+      <Typography
         sx={{
-          borderRadius: "50%",
-          width: "50%",
-          margin: "auto",
-          backgroundColor:
-            props.date === props.today
-              ? theme.palette.info.light
-              : "transparent",
+          fontSize: "0.75rem",
+          fontWeight: 600,
+          textTransform: "uppercase",
+          letterSpacing: "0.04em",
+          color: isToday
+            ? theme.palette.primary.main
+            : theme.palette.text.secondary,
         }}
       >
-        <Typography sx={{ fontSize: "1.1em" }}>
-          {theDate.toFormat("ccc")}
+        {theDate.toFormat("ccc")}
+      </Typography>
+      <Box
+        sx={{
+          width: "2rem",
+          height: "2rem",
+          borderRadius: "9999px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          mt: 0.25,
+          backgroundColor: isToday ? theme.palette.primary.main : "transparent",
+          color: isToday
+            ? theme.palette.primary.contrastText
+            : theme.palette.text.primary,
+        }}
+      >
+        <Typography variant="subtitle2" sx={{ fontWeight: 600, lineHeight: 1 }}>
+          {theDate.toFormat("dd")}
         </Typography>
-        <Typography variant="h6">{theDate.toFormat("dd")}</Typography>
       </Box>
     </Box>
   );
@@ -203,7 +225,9 @@ export function ViewAsCalendarLeftColumn(props: ViewAsCalendarLeftColumnProps) {
         top: "0px",
         backgroundColor: theme.palette.background.paper,
         zIndex: theme.zIndex.appBar + 1,
-        borderRight: "1px solid darkgray",
+        borderRight: `1px solid ${theme.palette.divider}`,
+        color: theme.palette.text.secondary,
+        fontSize: "0.75rem",
       }}
     >
       {hours.map((hour, idx) => {
@@ -566,6 +590,7 @@ export function ViewAsCalendarTimeEventInDayColumn(
         flexGrow: 1,
         height: `${heightInRem}rem`,
         minWidth: "7rem",
+        borderRight: `1px solid ${theme.palette.divider}`,
       }}
       ref={wholeColumnRef}
       onDoubleClick={createNewFromDoubleClick}
@@ -601,9 +626,9 @@ export function ViewAsCalendarTimeEventInDayColumn(
             key={idx}
             sx={{
               position: "absolute",
-              height: "0.05rem",
+              height: "1px",
               left: "-0.05rem", // Offset for gap: 0.1 in container
-              backgroundColor: theme.palette.text.disabled,
+              backgroundColor: theme.palette.divider,
               top: `${locationInRem}rem`,
               width: "calc(100% + 0.1rem)", // Offset for gap 0.1 in container
             }}
@@ -699,7 +724,8 @@ export function ViewAsCalendarTimeEventInDayCell(
               scheduleEntry.time_event.duration_mins,
             ),
             backgroundColor: scheduleStreamColorHex(scheduleEntry.stream.color),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,
@@ -796,7 +822,8 @@ export function ViewAsCalendarTimeEventInDayCell(
                   ? "darker"
                   : "normal",
             ),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem  - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,
@@ -891,7 +918,8 @@ export function ViewAsCalendarTimeEventInDayCell(
                   ? "darker"
                   : "normal",
             ),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem  - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,
@@ -976,7 +1004,8 @@ export function ViewAsCalendarTimeEventInDayCell(
               props.entry.time_event_in_tz.duration_mins,
             ),
             backgroundColor: scheduleStreamColorHex(HABIT_TIME_EVENT_COLOR),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem  - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,
@@ -1061,7 +1090,8 @@ export function ViewAsCalendarTimeEventInDayCell(
               props.entry.time_event_in_tz.duration_mins,
             ),
             backgroundColor: scheduleStreamColorHex(CHORE_TIME_EVENT_COLOR),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem  - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,
@@ -1148,7 +1178,8 @@ export function ViewAsCalendarTimeEventInDayCell(
             backgroundColor: scheduleStreamColorHex(
               TIME_PLAN_ACTIVITY_TIME_EVENT_COLOR,
             ),
-            borderRadius: "0.25rem",
+            borderRadius: "0.375rem",
+            padding: "0.2rem 0.4rem",
             border: `1px solid ${theme.palette.background.paper}`,
             minWidth: `calc(7rem - ${props.offset * 0.8}rem  - 0.5rem)`,
             width: `calc(100% - ${props.offset * 0.8}rem - 0.5rem)`,

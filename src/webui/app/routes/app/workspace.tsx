@@ -126,6 +126,10 @@ export default function Workspace() {
   const loaderData = useLoaderDataSafeForAnimation<typeof loader>();
   const isBigScreen = useBigScreen();
   const [showSidebar, setShowSidebar] = useState(isBigScreen);
+
+  useEffect(() => {
+    setShowSidebar(isBigScreen);
+  }, [isBigScreen]);
   const scoreAction = useScoreActionSingleton();
   const globalProperties = useContext(GlobalPropertiesContext);
 
@@ -369,9 +373,18 @@ export default function Workspace() {
           }}
         />
 
-        <AnimatePresence mode="wait" initial={false}>
-          {outlet}
-        </AnimatePresence>
+        <Box
+          sx={{
+            marginLeft: isBigScreen && showSidebar ? "240px" : 0,
+            width: isBigScreen && showSidebar ? "calc(100% - 240px)" : "100%",
+            transition: "margin-left 0.2s ease, width 0.2s ease",
+            minWidth: 0,
+          }}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            {outlet}
+          </AnimatePresence>
+        </Box>
 
         <ScoreSnackbarManager scoreAction={scoreAction} />
         <ReleaseUpdateWidget />
