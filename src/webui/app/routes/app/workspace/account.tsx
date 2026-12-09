@@ -22,7 +22,10 @@ import { AnimatePresence } from "framer-motion";
 import { useContext, useState } from "react";
 import { z } from "zod";
 import { parseForm } from "zodix";
-import { UserFeatureFlagsEditor } from "@jupiter/core/workspaces/component/feature-flags-editor";
+import {
+  UserFeatureFlagsEditor,
+  useAutoSaveFeatureFlags,
+} from "@jupiter/core/workspaces/component/feature-flags-editor";
 import { makeTrunkErrorBoundary } from "@jupiter/core/infra/component/error-boundary";
 import { FieldError, GlobalError } from "@jupiter/core/infra/component/errors";
 import { NestingAwareBlock } from "@jupiter/core/infra/component/layout/nesting-aware-block";
@@ -162,6 +165,7 @@ export default function Account() {
   const topLevelInfo = useContext(TopLevelInfoContext);
 
   const inputsEnabled = navigation.state === "idle";
+  const autoSaveFeatureFlags = useAutoSaveFeatureFlags();
 
   const shouldShowALeaf = useTrunkNeedsToShowLeaf();
   const shouldShowALeaflet = useLeafNeedsToShowLeaflet();
@@ -256,6 +260,7 @@ export default function Account() {
               actionResult={actionData}
             />
             <UserFeatureFlagsEditor
+              onChange={autoSaveFeatureFlags}
               name="featureFlags"
               inputsEnabled={inputsEnabled}
               featureFlagsControls={topLevelInfo.userFeatureFlagControls}

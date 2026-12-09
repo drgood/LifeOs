@@ -7,7 +7,10 @@ import { useActionData, useNavigation } from "@remix-run/react";
 import { useContext } from "react";
 import { z } from "zod";
 import { parseForm } from "zodix";
-import { WorkspaceFeatureFlagsEditor } from "@jupiter/core/workspaces/component/feature-flags-editor";
+import {
+  WorkspaceFeatureFlagsEditor,
+  useAutoSaveFeatureFlags,
+} from "@jupiter/core/workspaces/component/feature-flags-editor";
 import { makeTrunkErrorBoundary } from "@jupiter/core/infra/component/error-boundary";
 import { FieldError, GlobalError } from "@jupiter/core/infra/component/errors";
 import { ToolPanel } from "@jupiter/core/infra/component/layout/tool-panel";
@@ -102,6 +105,7 @@ export default function Settings() {
   const topLevelInfo = useContext(TopLevelInfoContext);
 
   const inputsEnabled = navigation.state === "idle";
+  const autoSaveFeatureFlags = useAutoSaveFeatureFlags();
 
   return (
     <TrunkPanel key={"settings"} returnLocation="/app/workspace">
@@ -157,6 +161,7 @@ export default function Settings() {
           }
         >
           <WorkspaceFeatureFlagsEditor
+            onChange={autoSaveFeatureFlags}
             name="featureFlags"
             inputsEnabled={inputsEnabled}
             featureFlagsControls={topLevelInfo.workspaceFeatureFlagControls}

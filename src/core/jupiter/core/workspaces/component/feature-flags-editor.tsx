@@ -9,6 +9,9 @@ import {
   WorkspaceFeature,
 } from "@jupiter/webapi-client";
 import { FormControl, FormControlLabel, Switch, Tooltip } from "@mui/material";
+import { useSubmit } from "@remix-run/react";
+import type { ChangeEvent } from "react";
+import { useCallback } from "react";
 
 import { hostingName } from "#/core/hosting";
 import {
@@ -26,6 +29,8 @@ interface UserFeatureFlagsEditorProps {
   featureFlagsControls: UserFeatureFlagsControls;
   defaultFeatureFlags: Record<string, boolean>;
   hosting: Hosting;
+  /** Called when a switch flips; pass `useAutoSaveFeatureFlags()` to save immediately. */
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function UserFeatureFlagsEditor(props: UserFeatureFlagsEditorProps) {
@@ -70,6 +75,7 @@ export function UserFeatureFlagsEditor(props: UserFeatureFlagsEditorProps) {
                         featureControlImpliesReadonly(featureControl)
                       }
                       defaultChecked={featureFlag}
+                      onChange={props.onChange}
                     />
                     {featureControl === FeatureControl.ALWAYS_ON && (
                       <input type="hidden" name={props.name} value={feature} />
@@ -104,6 +110,8 @@ interface WorkspaceFeatureFlagsEditorProps {
   featureFlagsControls: WorkspaceFeatureFlagsControls;
   defaultFeatureFlags: Record<string, boolean>;
   hosting: Hosting;
+  /** Called when a switch flips; pass `useAutoSaveFeatureFlags()` to save immediately. */
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function WorkspaceFeatureFlagsEditor(
@@ -150,6 +158,7 @@ export function WorkspaceFeatureFlagsEditor(
                         featureControlImpliesReadonly(featureControl)
                       }
                       defaultChecked={featureFlag}
+                      onChange={props.onChange}
                     />
                     {featureControl === FeatureControl.ALWAYS_ON && (
                       <input type="hidden" name={props.name} value={feature} />
@@ -175,5 +184,28 @@ export function WorkspaceFeatureFlagsEditor(
         );
       })}
     </>
+  );
+}
+
+/**
+ * Saves feature flags as soon as a switch flips, instead of waiting for a
+ * separate "Change Feature Flags" click (switches read as instant).
+ * Submits the switch's whole form with the `change-feature-flags` intent.
+ */
+export function useAutoSaveFeatureFlags(): (
+  event: ChangeEvent<HTMLInputElement>,
+) => void {
+  const submit = useSubmit();
+  return useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const form = event.currentTarget.form;
+      if (form === null) {
+        return;
+      }
+      const formData = new FormData(form);
+      formData.set("intent", "change-feature-flags");
+      submit(formData, { method: "post" });
+    },
+    [submit],
   );
 }
