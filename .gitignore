@@ -166,3 +166,7 @@ src/*/pytest_html_report.html
 /archive/
 itests/archive/
 src/mcp/archive/
+# Personal planning docs (private; contain schedule and family details)
+/Life_OS_Spec_v0.md
+/context.md
+/life_os_evaluation_and_roadmap.md
